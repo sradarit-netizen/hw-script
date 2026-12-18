@@ -88,7 +88,9 @@ input[type=range]{width:240px;accent-color:#141414}
 footer{padding:14px 28px;border-top:var(--w) solid var(--k);font-family:'Geist Mono';font-size:11.5px;color:var(--m);background:#fff}
 @media(max-width:980px){main{grid-template-columns:1fr}aside{position:static}h1{font-size:34px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.modebar{display:flex;justify-content:flex-end;align-items:center;gap:0;padding:10px 28px 0;font:500 11px 'Geist Mono',monospace;text-transform:uppercase;letter-spacing:.05em}.modebar span{margin-right:10px;color:#555}.modebar a,.modebar b{border:2px solid #141414;padding:6px 11px;text-decoration:none;color:#141414;background:#fff}.modebar b{background:#141414;color:#fff}.modebar a+b,.modebar b+a{border-left:0}.modebar a:hover{background:#eee}
 </style></head><body>
+<div class="modebar"><span>View</span><b>Comprehensive</b><a id="mp" href="journey.html">Present</a></div>
 <header>
   <span class="chip">L1 · NTUT Research Method · all 13 chapters</span>
   <h1>Teach 01–13 with the <u>TeamLab data</u></h1>
@@ -772,7 +774,7 @@ function ch13(h){why(h,'13');const run=S.o.run13||'A',k=S.o.k13||3;const K=D.KM[
  foot(h,['Analyze','Descriptive Statistics','Descriptives: Save standardized values','then Analyze','Classify','K-Means Cluster',`Variables: z-scores of the 5 tastes · Number of clusters: ${k}`,'Save: Cluster membership'],`K-means (k = ${k}, ${isA?'standardized scores':'scores centred on each person\'s mean'}) gave clusters of ${K.cl.map(c=>c.n).join(', ')} people: ${K.cl.map((c,i)=>name(c,i)).join('; ')}. Visited × cluster: χ² p ${fp(pv.p)}.`);
 }
 
-function render(){nav();const h=document.getElementById('sec');h.innerHTML='';({'99':ch99,'00':ch00,'01':ch01,'02':ch02,'03':ch03,'04':ch04,'05':ch05,'06':ch06,'07':ch07,'08':ch08,'09':ch09,'10':ch10,'11':ch11,'12':ch12,'13':ch13})[S.ch](h)}
+function render(){nav();{const m=document.getElementById('mp');if(m)m.href='journey.html'+(/^(0[1-9]|1[0-3])$/.test(S.ch)?'#m'+S.ch:'')}const h=document.getElementById('sec');h.innerHTML='';({'99':ch99,'00':ch00,'01':ch01,'02':ch02,'03':ch03,'04':ch04,'05':ch05,'06':ch06,'07':ch07,'08':ch08,'09':ch09,'10':ch10,'11':ch11,'12':ch12,'13':ch13})[S.ch](h)}
 {const hh=(location.hash||'').replace('#','');if(CH.some(c=>c.id===hh))S.ch=hh;addEventListener('hashchange',()=>{const x=location.hash.replace('#','');if(CH.some(c=>c.id===x)){S.ch=x;S.pin=0;render();scrollTo(0,0)}})}
 render();
 }
