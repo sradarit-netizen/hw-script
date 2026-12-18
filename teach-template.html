@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teach 02–05 · TeamLab 2026</title>
+<meta name="claude:search" content="A black-and-white interactive teaching page for SPSS chapters 02 to 05: descriptive statistics, t-tests, one-way and two-way ANOVA on the TeamLab visitor survey. Each test opens with a map of every category variable against every score, with significant results filled black; clicking a cell opens its chart with numbered pins and plain notes on what each number is, what it means and what it leads to. Sharp lines, one stroke weight, dotted grid.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5.2.8/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.2.5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.2.5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.2.7/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.2.7/500.css">
+<style>
+:root{--k:#141414;--m:#555;--w:2px;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:'Geist Sans','Geist',system-ui,sans-serif;color:var(--k);font-size:15.5px;line-height:1.45;background:#fff radial-gradient(circle,#cfcfcf .11mm,transparent .14mm) 0 0/4mm 4mm}
+.mono,.chip,.k,.tg .lab,th{font-family:'Geist Mono',ui-monospace,monospace}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+button{font:inherit;font-size:13.5px;cursor:pointer;background:#fff;color:var(--k);border:var(--w) solid var(--k);border-radius:0;padding:4px 10px;min-height:32px}
+button.on{background:var(--k);color:#fff}
+.chip{display:inline-block;background:var(--k);color:#fff;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px}
+header{padding:26px 28px 18px;border-bottom:var(--w) solid var(--k);background:#fff}
+h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:44px;line-height:1.02;margin:10px 0 8px}
+h1 u{text-decoration-thickness:2.5px;text-underline-offset:6px}
+.rules{display:flex;flex-wrap:wrap;gap:8px}
+.rules span{border:var(--w) solid var(--k);padding:3px 10px;font-size:14px;background:#fff}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border-bottom:var(--w) solid var(--k);background:#fff}
+nav div{padding:10px 14px;border-right:var(--w) solid var(--k);cursor:pointer}
+nav div:last-child{border-right:none}
+nav div.on{background:var(--k);color:#fff}
+nav .n{font-family:'Geist Mono';font-size:11px;letter-spacing:.1em}
+nav b{display:block;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:24px;line-height:1.05}
+nav i{font-style:normal;font-size:12.5px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;padding:22px 28px 40px;max-width:1320px}
+.q{font-family:'Instrument Serif',Georgia,serif;font-size:30px;line-height:1.05}
+.q small{display:block;font-family:'Geist Sans';font-size:14px;color:var(--m);margin-top:6px;line-height:1.35}
+.tg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 4px}
+.tg .lab{font-size:11px;color:var(--m);letter-spacing:.1em;margin-right:4px}
+.box{border:var(--w) solid var(--k);background:#fff;padding:10px;margin-top:10px}
+.lvl{display:flex;gap:10px;align-items:baseline;margin-top:18px}
+.lvl .chip{flex:none}
+.lvl span.t{font-family:'Instrument Serif';font-size:22px}
+svg{display:block;width:100%;height:auto;font-family:'Geist Sans',system-ui,sans-serif}
+svg text{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+svg text[fill="#fff"],.pin text,.cell text{stroke:none}
+.pin{cursor:pointer}.pin rect{fill:#fff;stroke:#141414;stroke-width:2}.pin text{font-family:'Geist Mono';font-size:12px;font-weight:500;fill:#141414}
+.pin.on rect{fill:#141414}.pin.on text{fill:#fff}
+.cell{cursor:pointer}.cell:hover rect{stroke-width:3}
+.mat{overflow-x:auto}
+table.mx{border-collapse:collapse;font-size:12.5px;background:#fff}
+table.mx th,table.mx td{border:var(--w) solid var(--k);padding:3px 6px;text-align:center;white-space:nowrap}
+table.mx th{font-size:10.5px;font-weight:500;letter-spacing:.04em}
+table.mx th.y{text-align:left}
+table.mx td{font-family:'Geist Mono';cursor:pointer;min-width:52px}
+table.mx td.s{background:var(--k);color:#fff}
+table.mx td.sel{outline:3px solid var(--k);outline-offset:-6px}
+table.mx td.s.sel{outline-color:#fff}
+table.mx td.na{color:#999;cursor:default}
+table.mx tr.sep th,table.mx tr.sep td{border-top-width:4px}
+.leg{font-size:12.5px;color:var(--m);margin-top:6px}
+.leg b{display:inline-block;width:14px;height:14px;background:var(--k);vertical-align:-2px;margin-right:4px}
+.leg i{display:inline-block;width:14px;height:14px;border:var(--w) solid var(--k);vertical-align:-2px;margin:0 4px 0 12px}
+.spss{margin-top:14px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.spss span{font-family:'Geist Mono';font-size:12px;border:var(--w) solid var(--k);padding:2px 7px;background:#fff}
+.spss .t{border:none;background:none;font-weight:500}
+.slide{margin-top:12px;border:var(--w) dashed var(--k);padding:10px 14px;background:#fff}
+.slide .k{font-size:11px;letter-spacing:.12em}
+.slide p{font-size:16.5px;margin-top:3px}
+aside{position:sticky;top:16px;align-self:start}
+.card{border:var(--w) solid var(--k);background:#fff}
+.card .hd{background:var(--k);color:#fff;padding:9px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card .hd b{font-family:'Instrument Serif';font-weight:400;font-size:22px;line-height:1.1}
+.card .hd span{font-family:'Geist Mono';font-size:11px;flex:none}
+.row{padding:9px 12px;border-top:var(--w) solid var(--k)}
+.row:first-of-type{border-top:none}
+.row .k{font-size:10.5px;letter-spacing:.12em;color:var(--m)}
+.row .v{font-size:15px;margin-top:2px}
+.row.num .v{font-family:'Geist Mono';font-size:14px;font-weight:500}
+.navp{display:flex;justify-content:space-between;padding:8px 12px;border-top:var(--w) solid var(--k)}
+.iron{margin-top:12px;background:var(--k);color:#fff;padding:12px 14px}
+.iron .k{font-size:10.5px;letter-spacing:.12em;color:#ccc}
+.iron p{font-family:'Instrument Serif';font-size:23px;line-height:1.12;margin-top:4px}
+.trap{margin-top:12px;border:var(--w) solid var(--k);background:#fff;padding:10px 12px;font-size:14px}
+.trap .k{font-size:10.5px;letter-spacing:.12em}
+table.pt{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px;background:#fff}
+table.pt td,table.pt th{border:var(--w) solid var(--k);padding:4px 6px;text-align:left}
+table.pt th{font-size:10.5px;font-weight:500}
+table.pt td.m{font-family:'Geist Mono';font-size:12.5px}
+table.pt tr.hl td{background:var(--k);color:#fff}
+input[type=range]{width:240px;accent-color:#141414}
+footer{padding:14px 28px;border-top:var(--w) solid var(--k);font-family:'Geist Mono';font-size:11.5px;color:var(--m);background:#fff}
+@media(max-width:980px){main{grid-template-columns:1fr}aside{position:static}h1{font-size:34px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header>
+  <span class="chip">L1 · NTUT Research Method · Soraya's part</span>
+  <h1>Teach 02–05 with the <u>TeamLab data</u></h1>
+  <div class="rules"><span>✻ X = category → makes the groups</span><span>✻ Y = score → gets averaged</span><span>✦ p &lt; .05 → real, not luck</span><span>✹ every combination is on the map: black = p &lt; .05</span></div>
+</header>
+<nav id="nav"></nav>
+<main><section id="sec"></section><aside id="side"></aside></main>
+<footer>Data: TeamLab_Questionnaire_clean.sav (latest), n = 205 · numbers computed in Python, check against SPSS · names and e-mails not included · © 2026 Soraya Radarit, NTUT</footer>
+<script>
+{
+const D=__DATA__;
+const CI={};D.cols.forEach((c,i)=>CI[c]=i);
+const P=D.P;
+const XN={Q1_Visited:'Visited',Gender:'Gender',Education:'Education',Field_group:'Field',GroupSize:'Group size',ExhibitsYear:'Exhibits / year',TimeAtExhibit:'Time at exhibit',Rank_Photos:'Rank: Photos',Rank_Family:'Rank: Family',Rank_Learning:'Rank: Learning',Rank_Topics:'Rank: Topics'};
+const EXN={"E01": "Crystal Universe", "E02": "Flowers and People", "E03": "Flutter of Butterflies", "E04": "Ever Blossoming Life II", "E05": "Cold Life", "E06": "Black Waves", "E07": "Nirvana", "E08": "Light in Dark", "E09": "Graffiti Nature", "E10": "Sketch Aquarium", "E11": "Sketch Town", "E12": "Sketch Town Papercraft", "E13": "Light Ball Orchestra", "E14": "Hopscotch for Geniuses", "E15": "Story of the Time\u2026", "E16": "A Table where Little People Live", "E17": "Connecting! Block Town"};
+const trunc=(t,n)=>t.length>n?t.slice(0,n-1).trimEnd()+'…':t;
+const YN0=y=>({Appeal:'Appeal',Drawing:'Drawing',Exploratory:'Exploratory',Abstract:'Abstract',Immersive:'Immersive',Biological:'Biological',Q18_sec:'Time (s)'}[y]||y);
+const YN=y=>EXN[y]?`${y} ${trunc(EXN[y],14)}`:YN0(y);
+const YDEF={Appeal:'mean of all 17 exhibits (E01–E17)',Drawing:'mean of E07, E10, E11, E12',Exploratory:'mean of E14, E15, E16, E17',Abstract:'mean of E01, E04, E05, E06, E08',Immersive:'mean of E09, E13',Biological:'mean of E02, E03',Q18_sec:'time on the website, in seconds (very skewed)'};
+const ydef=y=>YDEF[y]||('rating of '+y+' '+(EXN[y]||'')+', 1–5');
+const SH={Q1_Visited:{0:'Not visited',1:'Visited'},Education:{1:'Senior high',2:'Undergraduate',3:'Graduate'},Field_group:{1:'Design & Arts',2:'Engineering & Computing',3:'Business & Finance',4:'Social Sci & Humanities',5:'Health & Natural Sci'},GroupSize:{1:'Alone',2:'2 people',3:'3 people',4:'4 people',5:'5+'},ExhibitsYear:{1:'1 / year',2:'2 / year',3:'3 / year',4:'4 / year',5:'5+ / year'},TimeAtExhibit:{1:'< 1 hr',2:'1–2 hrs',3:'2–3 hrs',4:'3+ hrs'}};
+const LB=(x,v)=>(SH[x]||{})[v]??(String((D.LB[x]||{})[v]??v).replace(' Most important',' (most)').replace(' Least important',' (least)'));
+const fp=p=>p==null?'–':p<.001?'< .001':'= '+(+p).toFixed(3).replace(/^0/,'');
+const fq=p=>p==null?'–':p<.001?'<.001':(+p).toFixed(3).replace(/^0/,'');
+const f2=x=>(+x).toFixed(2),f2n=x=>(+x).toFixed(2).replace(/^(-?)0\./,'$1.');
+const sig=p=>p!=null&&p<.05;
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function tx(p,x,y,s,a={}){const e=el('text',Object.assign({x,y,'font-size':13,fill:'#141414'},a),p);e.textContent=s;return e}
+const jit=P.map((_,i)=>((Math.sin(i*12.9898)*43758.5453)%1+1)%1);
+const S={ch:'00',pin:0,o:{m03:'ind',x03:'Q1_Visited',y03:'Appeal',x04:'Education',y04:'Exploratory',a05:'Gender',b05:'Q1_Visited',y05:'Drawing'}};
+const CH=[{id:'00',name:'Overview',sub:'the whole idea · start here'},{id:'02',name:'Describe',sub:'one score, no X · the base'},{id:'03',name:'t-test',sub:'X with 2 groups → score'},{id:'04',name:'One-way ANOVA',sub:'X with 3+ groups → score'},{id:'05',name:'Two-way ANOVA',sub:'2 category X → score'},{id:'99',name:'Data atlas',sub:'everything at once · discuss'}];
+function nav(){const n=document.getElementById('nav');n.innerHTML='';CH.forEach(c=>{const d=document.createElement('div');d.className=S.ch==c.id?'on':'';d.innerHTML=`<span class="n">${c.id}</span><b>${c.name}</b><i>${c.sub}</i>`;d.onclick=()=>{S.ch=c.id;S.pin=0;render()};n.appendChild(d)})}
+function tog(h,label,key,opts){const w=document.createElement('div');w.className='tg';w.innerHTML=`<span class="lab">${label}</span>`;opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;if(S.o[key]==v)b.className='on';b.onclick=()=>{S.o[key]=v;S.pin=0;render()};w.appendChild(b)});h.appendChild(w)}
+function lvl(h,code,t){const d=document.createElement('div');d.className='lvl';d.innerHTML=`<span class="chip">${code}</span><span class="t">${t}</span>`;h.appendChild(d)}
+function pin(s,x,y,i){const g=el('g',{class:'pin'+(S.pin==i?' on':''),transform:`translate(${x},${y})`},s);el('rect',{x:-11,y:-11,width:22,height:22},g);tx(g,0,4,i+1,{'text-anchor':'middle'});g.onclick=()=>{S.pin=i;render()}}
+function side(pins,iron,trap){const a=document.getElementById('side');const i=Math.min(S.pin,pins.length-1),p=pins[i];
+ a.innerHTML=`<div class="card"><div class="hd"><b>${i+1} · ${p.t}</b><span>${i+1} / ${pins.length}</span></div>
+ <div class="row"><div class="k">✱ WHAT IT IS</div><div class="v">${p.what}</div></div>
+ <div class="row num"><div class="k">✳ THE NUMBER</div><div class="v">${p.num}</div></div>
+ <div class="row"><div class="k">✦ WHAT IT MEANS</div><div class="v">${p.means}</div></div>
+ <div class="row"><div class="k">→ LEADS TO</div><div class="v">${p.next}</div></div>
+ <div class="navp"><button id="pv">◂ back</button><button id="nx" class="on">next ▸</button></div></div>
+ <div class="iron"><div class="k">✦ IRON RULE · SAY IT OUT LOUD</div><p>${iron}</p></div>${trap?`<div class="trap"><div class="k">✹ WATCH OUT</div>${trap}</div>`:''}`;
+ document.getElementById('pv').onclick=()=>{S.pin=(i+pins.length-1)%pins.length;render()};document.getElementById('nx').onclick=()=>{S.pin=(i+1)%pins.length;render()};}
+function foot(h,clicks,sent){const s=document.createElement('div');s.className='spss';s.innerHTML='<span class="t">✲ SPSS</span>'+clicks.map(c=>`<span>${c}</span>`).join('→');h.appendChild(s);const d=document.createElement('div');d.className='slide';d.innerHTML=`<div class="k">✽ ON THE SLIDE</div><p>${sent}</p>`;h.appendChild(d)}
+function head(h,q,sub){h.innerHTML=`<div class="q">${q}<small>${sub}</small></div>`}
+/* matrix: rows = Ys, cols = list; get(c,y) -> p or null */
+function matrix(h,cols,colName,get,selC,selY,onPick,note){const w=document.createElement('div');w.className='box mat';let t='<table class="mx"><tr><th class="y">Y ↓ · X →</th>'+cols.map(c=>`<th>${colName(c)}</th>`).join('')+'</tr>';
+ D.Ys.forEach((y,ri)=>{t+=`<tr class="${ri==6||ri==23?'sep':''}"><th class="y">${YN(y)}</th>`+cols.map(c=>{const p=get(c,y);if(p===undefined)return '<td class="na">·</td>';const sl=(c==selC&&y==selY)?' sel':'';return `<td class="${sig(p)?'s':''}${sl}" data-c="${c}" data-y="${y}">${fq(p)}</td>`}).join('')+'</tr>'});
+ w.innerHTML=t+'</table><div class="leg"><b></b>p &lt; .05 (real difference)<i></i>p ≥ .05 · click any cell to open it · '+note+'</div>';
+ w.querySelectorAll('td[data-c]').forEach(td=>td.onclick=()=>onPick(td.dataset.c,td.dataset.y));h.appendChild(w)}
+function strip(s,groups,xcol,y,L,T,B,W){ // groups [[val,mean,sd,n],...]
+ const vals=P.map(p=>p[CI[y]]).filter(v=>v!=null);let lo=Math.min(...vals),hi=Math.max(...vals);if(y!='Q18_sec'){lo=1;hi=5}else{hi=Math.min(hi,1500)}
+ const Y=v=>B-(Math.min(v,hi)-lo)/(hi-lo)*(B-T);const G=groups.length,cw=(W-L)/G;
+ const ticks=y=='Q18_sec'?[0,500,1000,1500]:[1,2,3,4,5];ticks.forEach(v=>{el('line',{x1:L,x2:W,y1:Y(v),y2:Y(v),stroke:'#141414','stroke-width':.6,'stroke-dasharray':'1 4'},s);tx(s,L-8,Y(v)+4,v,{'text-anchor':'end','font-size':11,'font-family':'Geist Mono'})});
+ groups.forEach((g,i)=>{const cx=L+cw*(i+.5);P.forEach((p,j)=>{if(p[CI[xcol]]==g[0]&&p[CI[y]]!=null)el('circle',{cx:cx-cw*.28+jit[j]*cw*.56,cy:Y(p[CI[y]]),r:2.2,fill:'none',stroke:'#141414','stroke-width':.8},s)});
+  el('line',{x1:cx-cw*.36,x2:cx+cw*.36,y1:Y(g[1]),y2:Y(g[1]),stroke:'#141414','stroke-width':4},s);tx(s,cx,Y(g[1])-9,f2(g[1]),{'text-anchor':'middle','font-family':'Geist Mono','font-size':12,'font-weight':500});
+  const nm=String(LB(xcol,g[0]));const words=nm.split(' ');let l1=nm,l2='';if(nm.length>13){const k=Math.ceil(words.length/2);l1=words.slice(0,k).join(' ');l2=words.slice(k).join(' ')}
+  tx(s,cx,B+18,l1,{'text-anchor':'middle','font-size':12.5,'font-weight':600});if(l2)tx(s,cx,B+33,l2,{'text-anchor':'middle','font-size':12.5,'font-weight':600});
+  tx(s,cx,B+50,'n = '+g[3],{'text-anchor':'middle','font-size':11.5,'font-family':'Geist Mono','font-weight':g[3]<20?500:400,fill:g[3]<20?'#141414':'#555'})});
+ if(y=='Q18_sec')tx(s,W,T-8,'times above 1500 s drawn at the top',{'text-anchor':'end','font-size':11,fill:'#555'});
+ return Y;}
+
+
+
+/* ---------- why these variables ---------- */
+function why(h,kind){
+ const nG=c=>Object.keys(D.LB[c]||{}).length;
+ const chip=(t,on)=>`<span style="display:inline-block;border:2px solid #141414;padding:2px 7px;margin:0 4px 4px 0;font-size:12px;${on?'background:#141414;color:#fff':''}">${t}</span>`;
+ const xs=l=>l.map(c=>chip(`${XN[c]} · ${nG(c)} groups`,true)).join('');
+ const K={
+  '02':{t:'Why any one score can be described',x:'<i>no X</i> — nothing to split by',y:'one number column: a score 1–5, or time in seconds',ok:['It is a number, so it has a middle (mean, median) and a spread (SD).','No groups needed: this is the base before any test.','Check the shape first (skew, outliers): it decides if the mean is fair.'],no:'A category (Gender, Education) has no mean. You count it instead → 01 Crosstab.'},
+  '03':{t:'Why these 2 variables can go in a t-test',x:xs(D.X2),y:'a score (mean of 1–5 ratings)',ok:['X has exactly 2 groups: t compares 2 means, no more.','Each person sits in only one group (Yes or No, Male or Female) → independent.','Y is a number, so each group has a mean to compare.','Paired version: the same people rate E09 and E12. One-sample: one mean vs 3.'],no:`Education, Field, Group size … have 3+ groups → 04 One-way ANOVA.`},
+  '04':{t:'Why these variables go in a one-way ANOVA',x:xs(D.X3),y:'a score (mean of 1–5 ratings)',ok:['X is a category with 3 or more groups.','Y is a number, so each group has a mean.','One F test checks all groups at once. Many t-tests would stack the luck.','If F is significant, post hoc (Tukey) tells which pair differs.'],no:'Visited and Gender have only 2 groups → 03 t-test (same answer, simpler).'},
+  '05':{t:'Why two X can go in a two-way ANOVA',x:xs(D.XA),y:'a score (mean of 1–5 ratings)',ok:['Both X are categories, any number of groups.','Every mix of groups (cell) must have people in it, or it cannot be tested ("·").','Y is a number.','New question: does the effect of one X change with the other? (interaction)'],no:'Two Rank variables together are left out: one person\'s ranks depend on each other, so cells are fake.'},
+  '10':{t:'Why the exhibits can go in a correlation',x:'E01–E17 (each one a number 1–5)',y:'E01–E17 again: every pair',ok:['Both sides are numbers, so no groups: we ask "do they move together?"','r runs −1 to 1. Big black square = people who like one also like the other.','Groups of exhibits that move together became the 5 taste scores (10 EFA).'],no:'Categories (Gender, Education) cannot be correlated like this → t-test or ANOVA.'}
+ }[kind];if(!K)return;
+ const b=document.createElement('div');b.className='box';b.style.cssText='margin:12px 0;padding:12px 14px';
+ b.innerHTML=`<div class="mono" style="font-size:11px;letter-spacing:.12em;margin-bottom:8px">✱ WHY THESE VARIABLES · ${K.t.toUpperCase()}</div>
+ <div style="display:grid;grid-template-columns:1fr 28px 1fr;gap:8px;align-items:start">
+  <div><div class="mono" style="font-size:10px;color:#555;margin-bottom:4px">X = WHAT SPLITS PEOPLE</div>${K.x}</div>
+  <div style="font-size:22px;text-align:center;padding-top:14px">→</div>
+  <div><div class="mono" style="font-size:10px;color:#555;margin-bottom:4px">Y = WHAT WE MEASURE</div><span style="display:inline-block;border:2px solid #141414;padding:2px 7px;font-size:12px">${K.y}</span></div>
+ </div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px">
+  <div>${K.ok.map(o=>`<div style="font-size:13px;margin:3px 0">✦ ${o}</div>`).join('')}</div>
+  <div style="border:2px dashed #141414;padding:8px 10px;font-size:13px;align-self:start"><span class="mono" style="font-size:10px;letter-spacing:.1em">✹ NOT HERE</span><br>${K.no}</div>
+ </div>`;
+ h.appendChild(b);
+}
+/* ---------- 99 atlas ---------- */
+const RED='#FF2A1F',GR='#b5b5b5';
+function ch99(h){
+ const op=S.o.op99||'02';S.o.op99=op;
+ const E=D.Ys.filter(y=>/^E\d\d$/.test(y)),C=['Appeal','Drawing','Exploratory','Abstract','Immersive','Biological'];
+ tog(h,'VIEW','op99',[['02','02 Mean'],['03','03 t-test'],['04','04 One-way'],['05','05 Two-way'],['10','06 · 10 Correlation']]);
+ const x3=S.o.x99||'Q1_Visited',x4=S.o.x99b||'Education',x2=S.o.b99||'Q1_Visited',x1=S.o.a99||'Gender';
+ if(op=='03')tog(h,'SPLIT BY','x99',D.X2.map(c=>[c,XN[c]]));
+ if(op=='04')tog(h,'SPLIT BY','x99b',D.X3.map(c=>[c,XN[c]]));
+ if(op=='05'){tog(h,'ARROW = CHANGE IN','b99',D.X2.map(c=>[c,XN[c]]));tog(h,'ONE ARROW PER','a99',D.XA.filter(c=>c!=x2).map(c=>[c,XN[c]]));}
+ why(h,op);
+ let title='',read='',red='',look=[],rows=[];
+ const card=document.createElement('div');h.appendChild(card);
+ if(op!='10'){
+  const order=[...E].sort((a,b)=>D.EX[b].m-D.EX[a].m),all=[...C,null,...order];
+  // build per-row marks: {y, marks:[{v,fill,stroke}], seg:[a,b], hot:bool, lab}
+  let hotN=0;const hot=[];
+  all.forEach(y=>{if(!y){rows.push(null);return}let r={y,m:D.EX[y].m,marks:[],segs:[],hot:false,note:''};
+   if(op=='02'){r.hot=!sig(D.EX[y].p3);r.marks=[{v:D.EX[y].m,f:'#141414'}]}
+   if(op=='03'){const t=D.T[x3+'|'+y],p=t.levp>=.05?t.p:t.pw;r.hot=sig(p);r.segs=[[t.m[0],t.m[1]]];r.marks=[{v:t.m[0],f:'#fff'},{v:t.m[1],f:'full'}];r.note=fq(p)}
+   if(op=='04'){const a=D.A[x4+'|'+y];r.hot=sig(a.p);const ms=a.g.map(g=>g[1]);r.segs=[[Math.min(...ms),Math.max(...ms)]];r.marks=a.g.map(g=>({v:g[1],f:'tick',lab:g[0]}));r.note=fq(a.p)}
+   if(op=='05'){const [k1,k2,,sw]=twKey(x1,x2,y);const t=D.TW[k1+'|'+k2+'|'+y];if(t){r.hot=sig(t.rows[2][2]);r.note=fq(t.rows[2][2]);
+     const la=[...new Set(t.cells.map(c=>sw?c[1]:c[0]))].sort((p,q)=>p-q);r.arrows=la.map(va=>{const g=v=>t.cells.find(c=>sw?(c[0]==v&&c[1]==va):(c[0]==va&&c[1]==v));const lv=D.T[x2+'|Appeal'].lv;const A=g(lv[0]),B=g(lv[1]);return A&&B?{a:A[2],b:B[2],lab:va}:null}).filter(Boolean)}else r.na=true}
+   if(r.hot){hotN++;hot.push(y)}rows.push(r)});
+  const lvT=D.T[(op=='05'?x2:x3)+'|Appeal'].lv;
+  if(op=='02'){title=`All exhibits sit above the middle; E12 is the only one that does not clearly`;read='One dot = the average rating of one exhibit (or score). Exhibits are sorted from most to least liked.';red='RED marks the only row where the average is NOT different from 3 (one-sample t-test). The red line is the middle of the scale.';
+   look=['The top three: '+order.slice(0,3).map(y=>`${y} ${f2(D.EX[y].m)}`).join(', ')+'.','The bottom three: '+order.slice(-3).reverse().map(y=>`${y} ${f2(D.EX[y].m)}`).join(', ')+'.',`Red row: ${hot.join(', ')||'none'} — not different from neutral.`,'Ask: what do the bottom exhibits have in common?']}
+  if(op=='03'){const A=LB(x3,lvT[0]),B=LB(x3,lvT[1]);title=`${B} vs ${A}: a real gap in ${hotN} of ${rows.filter(Boolean).length} rows`;read=`Each row: ○ = ${A}, ● = ${B}. The line between them is the gap.`;red=`RED rows are the gaps that pass the t-test (p < .05). Grey rows could be luck. Look where red rows cluster.`;
+   const up=hot.filter(y=>{const t=D.T[x3+'|'+y];return t.m[1]>t.m[0]});look=[`Red rows: ${hot.join(', ')||'none'}.`,`${B} is higher in ${up.length} of the red rows.`,'The number at the end of each row is p: the chance this gap is only luck. <.001 = less than 1 in 1,000. Under .05 = red.','Ask: which taste score is NOT red, and why might that be?']}
+  if(op=='04'){title=`${XN[x4]}: groups differ in ${hotN} of ${rows.filter(Boolean).length} rows`;read=`Each row: one tick per ${XN[x4]} group (the number = group code). The line runs from the lowest to the highest group.`;red=`RED rows pass the one-way ANOVA (F p < .05). Grey rows: the groups are not really different.`;
+   look=[`Group codes: ${D.A[x4+'|Appeal'].g.map(g=>`${g[0]} = ${LB(x4,g[0])} (n ${g[3]})`).join(' · ')}.`,`Red rows: ${hot.join(', ')||'none'}.`,'A long line that stays grey usually means a tiny group.','Ask: in the red rows, which group is on top?']}
+  if(op=='05'){title=`Does the ${XN[x2]} effect depend on ${XN[x1]}? Yes in ${hotN} rows`;read=`Each arrow = how much the score changes from ${LB(x2,lvT[0])} to ${LB(x2,lvT[1])}, for one ${XN[x1]} group. Arrows pointing the same way and same length = no interaction.`;red=`RED rows pass the interaction test (A × B p < .05): the arrows really differ between groups.`;
+   look=[`Arrow labels: ${(D.A[x1+'|Appeal']?D.A[x1+'|Appeal'].g.map(g=>`${g[0]} = ${LB(x1,g[0])}`):D.T[x1+'|Appeal'].lv.map(v=>`${v} = ${LB(x1,v)}`)).join(' · ')}.`,`Red rows: ${hot.join(', ')||'none'}.`,'"·" = cannot be tested (some groups have nobody).','Ask: in a red row, which group\'s arrow is different?']}
+  card.innerHTML=`<div class="q" style="margin-top:14px">${title}<small>${read}</small></div><div class="box" style="border-color:${RED};padding:8px 12px;margin-top:10px"><span class="mono" style="color:${RED};font-size:11px;letter-spacing:.12em">RED = </span>${red}</div>`;
+  const box=document.createElement('div');box.className='box';h.appendChild(box);
+  const rh=22,W=760,L=200,R=680,T=46,H=T+rows.length*rh+40;const s=el('svg',{viewBox:`0 0 ${W} ${H}`},box);
+  const vals=[];rows.forEach(r=>{if(!r)return;vals.push(r.m);r.marks.forEach(m=>vals.push(m.v));(r.arrows||[]).forEach(a=>vals.push(a.a,a.b))});
+  let lo=1,hi=5;const X=v=>L+(v-lo)/(hi-lo)*(R-L);
+  for(let v=1;v<=5;v+=.5){const big=v%1==0;el('line',{x1:X(v),x2:X(v),y1:T-4,y2:H-34,stroke:'#141414','stroke-width':big?.8:.5,'stroke-dasharray':big?'1 3':'1 6'},s);if(big){tx(s,X(v),T-10,String(v),{'text-anchor':'middle','font-family':'Geist Mono','font-size':11});tx(s,X(v),H-20,String(v),{'text-anchor':'middle','font-family':'Geist Mono','font-size':11})}}
+  if(op!='02')tx(s,R+12,T-24,'(luck?)',{'text-anchor':'start','font-family':'Geist Mono','font-size':9.5,fill:'#555'});tx(s,X(1),T-24,'1 = low',{'text-anchor':'start','font-family':'Geist Mono','font-size':9.5,fill:'#555'});tx(s,X(5),T-24,'5 = high',{'text-anchor':'end','font-family':'Geist Mono','font-size':9.5,fill:'#555'});
+  if(op!='02')tx(s,R+12,T-10,'p-value',{'text-anchor':'start','font-family':'Geist Mono','font-size':11});tx(s,20,T-10,'ROW',{'font-family':'Geist Mono','font-size':10,fill:'#555'});
+  if(op=='02'){el('line',{x1:X(3),x2:X(3),y1:T-6,y2:H-34,stroke:RED,'stroke-width':2},s);tx(s,X(3)+6,T+8,'3 = middle',{fill:RED,'font-size':11,'font-family':'Geist Mono'})}
+  rows.forEach((r,i)=>{const y=T+i*rh+rh/2;if(!r){el('line',{x1:20,x2:W-10,y1:y,y2:y,stroke:'#141414','stroke-width':2},s);tx(s,20,y-4,'SCORES ↑',{'font-family':'Geist Mono','font-size':10});tx(s,20,y+13,'EXHIBITS ↓ (most liked first)',{'font-family':'Geist Mono','font-size':10});return}
+   const col=r.hot?RED:(op=='02'?'#141414':GR);
+   if(r.hot&&op!='02')el('rect',{x:L-4,y:y-rh/2+1,width:R-L+8,height:rh-2,fill:'none',stroke:RED,'stroke-width':1},s);
+   {const fc=r.hot?RED:'#141414';if(EXN[r.y]){tx(s,20,y+4,r.y,{'font-family':'Geist Mono','font-size':11,fill:fc});tx(s,54,y+4,trunc(EXN[r.y],20),{'font-family':'Geist Sans','font-size':12,fill:fc})}else tx(s,20,y+4,YN(r.y),{'font-family':'Geist Sans','font-size':12,'font-weight':600,fill:fc});}
+   if(op=='02'){el('circle',{cx:X(r.m),cy:y,r:5,fill:r.hot?RED:'#141414'},s);tx(s,X(r.m)+9,y+4,f2(r.m),{'font-family':'Geist Mono','font-size':11,fill:r.hot?RED:'#141414'})}
+   r.segs.forEach(sg=>el('line',{x1:X(sg[0]),x2:X(sg[1]),y1:y,y2:y,stroke:col,'stroke-width':r.hot?3:2},s));
+   if(op=='03')r.marks.forEach(m=>el('circle',{cx:X(m.v),cy:y,r:4.5,fill:m.f=='full'?col:'#fff',stroke:col,'stroke-width':2},s));
+   if(op=='04')r.marks.forEach(m=>{el('line',{x1:X(m.v),x2:X(m.v),y1:y-6,y2:y+6,stroke:col,'stroke-width':2},s);if(r.hot)tx(s,X(m.v),y-8,m.lab,{'text-anchor':'middle','font-family':'Geist Mono','font-size':8.5,fill:RED})});
+   if(op=='05'){if(r.na){tx(s,(L+R)/2,y+4,'·',{'text-anchor':'middle'});}else (r.arrows||[]).forEach((a,k)=>{const n=r.arrows.length,yy=y-6+(n==1?6:k*12/(n-1));el('line',{x1:X(a.a),x2:X(a.b),y1:yy,y2:yy,stroke:col,'stroke-width':r.hot?2.2:1.4},s);const dir=a.b>=a.a?1:-1;el('path',{d:`M${X(a.b)-dir*5} ${yy-3}L${X(a.b)} ${yy}L${X(a.b)-dir*5} ${yy+3}`,fill:'none',stroke:col,'stroke-width':r.hot?2.2:1.4},s);tx(s,X(a.a)-dir*4,yy+3,a.lab,{'text-anchor':dir>0?'end':'start','font-family':'Geist Mono','font-size':8,fill:col})})}
+   if(r.note)tx(s,R+10,y+4,r.note,{'font-family':'Geist Mono','font-size':10.5,fill:r.hot?RED:'#555'});
+  });
+ } else {
+  title='Exhibits that people rate alike form 5 boxes: these became the 5 taste scores';
+  card.innerHTML=`<div class="q" style="margin-top:14px">${title}<small>Each square = how strongly two exhibits go together (correlation r). Big black square = people who like one also like the other.</small></div><div class="box" style="border-color:${RED};padding:8px 12px;margin-top:10px"><span class="mono" style="color:${RED};font-size:11px;letter-spacing:.12em">RED = </span>the 5 groups that 10 EFA found. Look inside each red box (big squares) vs outside (small squares).</div>`;
+  const box=document.createElement('div');box.className='box';h.appendChild(box);
+  const ord=[...D.GRP.Drawing,...D.GRP.Exploratory,...D.GRP.Abstract,...D.GRP.Immersive,...D.GRP.Biological];
+  const W=760,L=60,T=60,cs=30,H=T+17*cs+20;const s=el('svg',{viewBox:`0 0 ${W} ${H}`},box);const idx=y=>Number(y.slice(1))-1;
+  ord.forEach((a,i)=>{tx(s,L-8,T+i*cs+cs/2+4,a,{'text-anchor':'end','font-family':'Geist Mono','font-size':11});tx(s,L+i*cs+cs/2,T-8,a,{'text-anchor':'middle','font-family':'Geist Mono','font-size':10,transform:`rotate(-45 ${L+i*cs+cs/2} ${T-8})`});
+   ord.forEach((b,j)=>{if(j>i)return;const r=D.CORR[idx(a)][idx(b)];const x=L+j*cs,y=T+i*cs;if(i==j){el('rect',{x,y,width:cs,height:cs,fill:'none',stroke:'#141414','stroke-width':.5},s);return}const z=Math.max(0,r)*cs*.95;el('rect',{x:x+(cs-z)/2,y:y+(cs-z)/2,width:z,height:z,fill:'#141414'},s)})});
+  let o=0;[['Drawing',4],['Exploratory',4],['Abstract',5],['Immersive',2],['Biological',2]].forEach(([nm,k])=>{el('path',{d:`M${L+o*cs} ${T+o*cs}V${T+(o+k)*cs}H${L+(o+k)*cs}Z`,fill:'none',stroke:RED,'stroke-width':2.5},s);tx(s,L+(o+k)*cs+8,T+(o+k)*cs-6,nm,{fill:RED,'font-weight':600,'font-size':13});o+=k});
+  const within=[],across=[];ord.forEach((a,i)=>ord.forEach((b,j)=>{if(j>=i)return;const r=D.CORR[idx(a)][idx(b)];const ga=Object.keys(D.GRP).find(g=>g!='Appeal'&&D.GRP[g].includes(a)),gb=Object.keys(D.GRP).find(g=>g!='Appeal'&&D.GRP[g].includes(b));(ga==gb?within:across).push(r)}));
+  const avg=a=>a.reduce((p,q)=>p+q,0)/a.length;
+  look=[`Inside red boxes the average r = ${f2n(avg(within))}; outside = ${f2n(avg(across))}.`,'So each box = one taste. Its mean became a score (Drawing, Exploratory …).','Those scores are the Y in 03, 04, 05.','Ask: find a big black square outside the boxes. Which two exhibits?'];
+ }
+ const a=document.getElementById('side');a.innerHTML=`<div class="card"><div class="hd"><b>Look for</b><span>${op}</span></div>${look.map((n,i)=>`<div class="row"><div class="k">${/^Ask/.test(n)?'✧ DISCUSS':'✦ '+(i+1)}</div><div class="v">${n.replace(/^Ask: /,'')}</div></div>`).join('')}</div>
+ <div class="iron"><div class="k">✦ THE RULE OF THIS PAGE</div><p>Black and grey = what people answered. Red = only what the test says is real.</p></div>
+ <div class="trap"><div class="k">✹ WATCH OUT</div>Many rows, many tests: about 1 in 20 rows turns red by luck. Talk about patterns of red, not one red row.</div>`;
+}
+/* ---------- 00 overview ---------- */
+function ch00(h){
+ const nT=Object.values(D.T).length,sT=Object.values(D.T).filter(r=>sig(r.levp>=.05?r.p:r.pw)).length;
+ const nA=Object.values(D.A).length,sA=Object.values(D.A).filter(r=>sig(r.p)).length;
+ const nW=Object.values(D.TW).length,sW=Object.values(D.TW).filter(r=>sig(r.rows[2][2])).length;
+ const t1=D.T['Q1_Visited|Appeal'],a1=D.A['Education|Exploratory'],w1=D.TW['Q1_Visited|Gender|Drawing'];
+ head(h,'One file, one funnel: from 205 answers to one sentence on a slide','Read top to bottom. Each step narrows the question. Click a black block to open that chapter; dashed tags point to the other chapters of the 13.');
+ const box=document.createElement('div');box.className='box';h.appendChild(box);
+ const W=760,H=1010;const s=el('svg',{viewBox:`0 0 ${W} ${H}`},box);
+ const K='#141414',ln={stroke:K,'stroke-width':2,fill:'none'};
+ const go=(g,id)=>{g.style.cursor='pointer';g.onclick=()=>{S.ch=id;S.pin=0;render();scrollTo(0,0)}};
+ const tag=(x,y,w,t1,t2)=>{el('rect',{x,y,width:w,height:t2?40:24,fill:'#fff',stroke:K,'stroke-width':2,'stroke-dasharray':'6 4'},s);tx(s,x+8,y+16,t1,{'font-family':'Geist Mono','font-size':11,'font-weight':500});if(t2)tx(s,x+8,y+32,t2,{'font-size':11.5})};
+ // ---- stage 0: data
+ tx(s,40,22,'0 · THE DATA',{'font-family':'Geist Mono','font-size':11,'font-weight':500});
+ el('rect',{x:20,y:32,width:720,height:92,...ln},s);
+ // pictogram: 205 people as tiny squares
+ for(let i=0;i<205;i++){const c=i%41,r=Math.floor(i/41);el('rect',{x:34+c*6,y:46+r*6,width:4,height:4,fill:K},s)}
+ tx(s,34,92,'205 visitors',{'font-weight':600,'font-size':13});tx(s,34,110,'one row each',{'font-size':12,fill:'#555'});
+ // 17 exhibits ratings grid
+ for(let i=0;i<17;i++){el('rect',{x:300+i*14,y:46,width:10,height:30,fill:'#fff',stroke:K,'stroke-width':1.5},s);el('rect',{x:300+i*14,y:46+30-((i*7)%5+1)*6,width:10,height:((i*7)%5+1)*6,fill:K},s)}
+ tx(s,300,92,'17 exhibit ratings E01–E17',{'font-weight':600,'font-size':13});tx(s,300,110,'each 1–5',{'font-size':12,fill:'#555'});
+ ['G','V','E','F','…'].forEach((c,i)=>{el('rect',{x:560+i*30,y:46,width:24,height:24,fill:'#fff',stroke:K,'stroke-width':2},s);tx(s,572+i*30,63,c,{'text-anchor':'middle','font-family':'Geist Mono','font-size':12})});
+ tx(s,560,92,'11 category columns',{'font-weight':600,'font-size':13});tx(s,560,110,'gender, visited, education…',{'font-size':12,fill:'#555'});
+ // funnel connector
+ el('path',{d:'M20 124 L120 160 M740 124 L640 160',...ln},s);
+ // ---- stage 1: 02 describe
+ const g2=el('g',{},s);go(g2,'02');
+ el('rect',{x:120,y:160,width:520,height:120,fill:K},g2);
+ tx(g2,136,184,'1 · 02 DESCRIBE — make Y and look at it',{fill:'#fff','font-family':'Geist Mono','font-size':11.5,'font-weight':500});
+ tx(g2,136,210,'17 ratings → one score per person',{fill:'#fff','font-family':'Instrument Serif','font-size':22});
+ tx(g2,136,234,`Appeal (mean of all 17): M = ${f2(D.appeal.m)}, SD = ${f2(D.appeal.sd)}`,{fill:'#fff','font-size':13});
+ tx(g2,136,254,'+ 5 taste scores: Drawing · Exploratory · Abstract · Immersive · Biological',{fill:'#fff','font-size':13});
+ tx(g2,136,272,'WHY: you cannot compare groups before you know what a normal score looks like',{fill:'#fff','font-size':11.5});
+ tag(526,170,104,'→ OPEN 02','');
+ tag(20,200,92,'← 10 EFA','grouped tastes');
+ el('line',{x1:112,x2:120,y1:220,y2:220,...ln,'stroke-dasharray':'4 3'},s);
+ // connector
+ el('path',{d:'M120 280 L170 318 M640 280 L590 318',...ln},s);
+ // ---- stage 2: question
+ el('rect',{x:170,y:318,width:420,height:64,...ln},s);
+ tx(s,186,342,'2 · ASK: WHAT KIND OF X?',{'font-family':'Geist Mono','font-size':11.5,'font-weight':500});
+ tx(s,186,368,'X = a category that splits people into groups',{'font-family':'Instrument Serif','font-size':20});
+ tag(600,326,140,'X is a number?','→ 06 Correlation');
+ el('line',{x1:590,x2:600,y1:346,y2:346,...ln,'stroke-dasharray':'4 3'},s);
+ // split arrows
+ [[133,'03'],[380,'04'],[627,'05']].forEach(([cx])=>{el('path',{d:`M380 382 L${cx} 420`,...ln},s);el('path',{d:`M${cx-6} 412 L${cx} 420 L${cx+6} 412`,...ln},s)});
+ tx(s,226,404,'2 groups',{'font-size':12,'font-weight':600,'text-anchor':'end'});tx(s,388,404,'3+ groups',{'font-size':12,'font-weight':600});tx(s,540,404,'two X at once',{'font-size':12,'font-weight':600});
+ // ---- stage 3: three bins
+ const bins=[
+  {id:'03',x:20,title:'03 t-test',q:'Do 2 groups differ?',why:'Is the gap between two means bigger than luck?',ex:`Visited ${f2(t1.m[1])} vs not ${f2(t1.m[0])}`,ex2:`p ${fp(t1.p)}`,map:`${sT} of ${nT} black`,hint:['same Q, Y is a category','→ 01 Crosstab']},
+  {id:'04',x:267,title:'04 One-way ANOVA',q:'Do 3+ groups differ?',why:'One F test for all groups, so no extra false alarms.',ex:`Education → Exploratory`,ex2:`F p ${fp(a1.p)}, post hoc: which pair`,map:`${sA} of ${nA} black`,hint:['same Q inside regression','→ 08 Dummy variables']},
+  {id:'05',x:514,title:'05 Two-way ANOVA',q:'Do 2 X work together?',why:'"It depends": one X can change the effect of the other.',ex:`Gender × Visited → Drawing`,ex2:`interaction p ${fp(w1.rows[2][2])}`,map:`${sW} of ${nW} black`,hint:['many X at once','→ 07 Multiple regression']}];
+ bins.forEach((b,i)=>{const g=el('g',{},s);go(g,b.id);const x=b.x,y=420,w=226;
+  el('rect',{x,y,width:w,height:300,fill:'#fff',stroke:K,'stroke-width':2},g);
+  el('rect',{x,y,width:w,height:36,fill:K},g);tx(g,x+10,y+24,b.title,{fill:'#fff','font-family':'Instrument Serif','font-size':21});
+  tx(g,x+10,y+58,b.q,{'font-weight':600,'font-size':14});
+  // pictogram
+  const py=y+70;el('line',{x1:x+20,x2:x+w-20,y1:py+70,y2:py+70,stroke:K,'stroke-width':2},g);
+  if(i==0){[[x+65,py+30],[x+160,py+20]].forEach(([cx,my],k)=>{for(let j=0;j<14;j++)el('circle',{cx:cx-24+(j*37%48),cy:my-8+(j*23%40),r:2.5,fill:'none',stroke:K,'stroke-width':1},g);el('line',{x1:cx-30,x2:cx+30,y1:my+12,y2:my+12,stroke:K,'stroke-width':4},g)});}
+  if(i==1){[[x+45,py+34],[x+113,py+26],[x+181,py+14]].forEach(([cx,my])=>{for(let j=0;j<10;j++)el('circle',{cx:cx-18+(j*37%36),cy:my-8+(j*23%40),r:2.5,fill:'none',stroke:K,'stroke-width':1},g);el('line',{x1:cx-24,x2:cx+24,y1:my+12,y2:my+12,stroke:K,'stroke-width':4},g)});}
+  if(i==2){el('polyline',{points:`${x+40},${py+56} ${x+200},${py+12}`,fill:'none',stroke:K,'stroke-width':3},g);el('polyline',{points:`${x+40},${py+24} ${x+200},${py+26}`,fill:'none',stroke:K,'stroke-width':3,'stroke-dasharray':'8 5'},g);[[40,56],[200,12]].forEach(([a,b])=>el('rect',{x:x+a-5,y:py+b-5,width:10,height:10,fill:K},g));[[40,24],[200,26]].forEach(([a,b])=>el('rect',{x:x+a-5,y:py+b-5,width:10,height:10,fill:'#fff',stroke:K,'stroke-width':2},g));}
+  tx(g,x+10,py+92,'WHY',{'font-family':'Geist Mono','font-size':10.5,fill:'#555'});
+  const wl=b.why.match(/.{1,34}(\s|$)/g);wl.forEach((l,k)=>tx(g,x+10,py+108+k*16,l.trim(),{'font-size':12.5}));
+  tx(g,x+10,py+160,'TEAMLAB EXAMPLE',{'font-family':'Geist Mono','font-size':10.5,fill:'#555'});tx(g,x+10,py+176,b.ex,{'font-size':12.5,'font-weight':600});tx(g,x+10,py+192,b.ex2,{'font-family':'Geist Mono','font-size':12});
+  el('rect',{x:x+10,y:py+204,width:w-20,height:20,fill:K},g);tx(g,x+18,py+218,'MAP: '+b.map+' · open →',{fill:'#fff','font-family':'Geist Mono','font-size':11});
+  tag(x,y+310,w,b.hint[0].toUpperCase(),b.hint[1]);
+ });
+ // connector to the tip
+ el('path',{d:'M30 770 L270 830 M730 770 L490 830',...ln},s);
+ // ---- stage 4: tip
+ el('rect',{x:270,y:830,width:220,height:70,fill:K},s);
+ tx(s,380,852,'3 · REPORT',{'text-anchor':'middle',fill:'#fff','font-family':'Geist Mono','font-size':11.5,'font-weight':500});
+ tx(s,380,880,'p < .05 → real, not luck',{'text-anchor':'middle',fill:'#fff','font-family':'Instrument Serif','font-size':20});
+ el('path',{d:'M380 900 L380 930',...ln},s);el('path',{d:'M374 922 L380 930 L386 922',...ln},s);
+ el('rect',{x:170,y:932,width:420,height:56,fill:'#fff',stroke:K,'stroke-width':2,'stroke-dasharray':'6 4'},s);
+ tx(s,380,954,'✽ one sentence on the slide',{'text-anchor':'middle','font-family':'Geist Mono','font-size':11});
+ tx(s,380,976,'who differs, on what, how much, and the p',{'text-anchor':'middle','font-size':13.5,'font-weight':600});
+ tag(600,940,140,'types of people?','→ 13 K-means → new X');
+ el('line',{x1:590,x2:600,y1:960,y2:960,...ln,'stroke-dasharray':'4 3'},s);
+ pin(s,10,28,0);pin(s,110,170,1);pin(s,160,328,2);pin(s,260,840,3);
+ const pins=[
+  {t:'The data',what:'One file: 205 visitors. Each row has 17 exhibit ratings (1–5), 11 category columns (gender, visited, education…) and time.',num:'205 rows · 17 ratings · 11 categories',means:'Ratings can be averaged (scores). Categories can only split people into groups.',next:'Turn the ratings into scores → 02.'},
+  {t:'02 Describe: make Y',what:'Average the ratings into one score per person, then look at mean, SD and shape.',num:`Appeal M = ${f2(D.appeal.m)}, SD = ${f2(D.appeal.sd)}`,means:'Now every person has a Y. 10 EFA is where the 5 taste groups came from.',next:'Choose the test by the X → step 2.'},
+  {t:'Ask: what kind of X?',what:'The category X decides the test. 2 groups → t-test. 3+ groups → one-way. Two X together → two-way.',num:`${nT} + ${nA} + ${nW} combinations on the maps`,means:'Same Y, same idea (compare means). Only the number of groups changes. If X is a number, it is 06 instead.',next:'Run it, then read p.'},
+  {t:'Report',what:'Every test ends with one p. Below .05 = real difference, not luck.',num:'p < .05',means:'Then say who differs, on what, and how much (d, η² or the means).',next:'Visitor types from 13 K-means can come back here as a new X.'}];
+ side(pins,'Make Y (02) → pick the test by X (03 / 04 / 05) → p &lt; .05 → one sentence.','Black on a map can be luck: about 1 in 20 tests turns black even when nothing is there. Choose the combinations you have a reason for.');
+}
+/* ---------- 02 ---------- */
+function ch02(h){why(h,'02');const v=S.o.v02||'Appeal';S.o.v02=v;const isA=v=='Appeal',st=isA?D.appeal:D.q18;
+ head(h,isA?'How much did visitors like teamLab overall?':'How long did visitors stay on the website?',isA?'Appeal = '+YDEF.Appeal+'. One number per person, 1–5. Every later test uses scores built like this.':'Q18_sec, in seconds. n = '+st.n+'.');
+ tog(h,'COLUMN','v02',[['Appeal','Appeal (1–5)'],['Q18','Time (s)']]);
+ const box=document.createElement('div');box.className='box';h.appendChild(box);
+ const W=760,H=370,L=56,Rr=736,T=40,B=300;const s=el('svg',{viewBox:`0 0 ${W} ${H}`},box);
+ const vals=P.map(p=>p[CI[isA?'Appeal':'Q18_sec']]).filter(x=>x!=null);let lo,hi,step;if(isA){lo=1;hi=5;step=.25}else{lo=0;hi=1500;step=60}
+ const nb=Math.round((hi-lo)/step),cnt=Array(nb).fill(0);let over=0;vals.forEach(x=>{if(!isA&&x>=hi){over++;return}cnt[Math.min(nb-1,Math.floor((x-lo)/step))]++});
+ const X=x=>L+(x-lo)/(hi-lo)*(Rr-L),mx=Math.max(...cnt,over),Y=c=>B-c/mx*(B-T);
+ if(isA){el('rect',{x:X(st.m-st.sd),y:T-12,width:X(st.m+st.sd)-X(st.m-st.sd),height:B-T+12,fill:'none',stroke:'#141414','stroke-width':2,'stroke-dasharray':'6 4'},s);tx(s,X(st.m+st.sd)-4,T-18,'± 1 SD',{'text-anchor':'end','font-size':11.5,'font-family':'Geist Mono'})}
+ cnt.forEach((c,i)=>el('rect',{x:X(lo+i*step)+1.5,y:Y(c),width:X(lo+step)-X(lo)-3,height:B-Y(c),fill:'#141414'},s));
+ if(!isA)el('rect',{x:X(hi-step)+1.5,y:Y(over),width:X(lo+step)-X(lo)-3,height:B-Y(over),fill:'#fff',stroke:'#141414','stroke-width':2,'stroke-dasharray':'4 3'},s);
+ el('line',{x1:L,x2:Rr,y1:B,y2:B,stroke:'#141414','stroke-width':2},s);
+ (isA?[1,2,3,4,5]:[0,300,600,900,1200,1500]).forEach(t=>tx(s,X(t),B+18,t,{'text-anchor':'middle','font-size':11.5,'font-family':'Geist Mono'}));
+ const ml=(x,dash,lab,left)=>{el('line',{x1:X(x),x2:X(x),y1:T-8,y2:B,stroke:'#141414','stroke-width':2,'stroke-dasharray':dash},s);tx(s,X(x)+(left?-6:6),T+4,lab,{'font-size':12,'font-family':'Geist Mono','font-weight':500,'text-anchor':left?'end':'start'})};
+ const mL=st.m<=st.med;ml(st.m,'none','mean '+(isA?f2(st.m):st.m),mL);ml(st.med,'2 3','median '+(isA?f2(st.med):st.med),!mL);
+ if(isA){el('line',{x1:X(3),x2:X(3),y1:T+20,y2:B,stroke:'#141414','stroke-width':2,'stroke-dasharray':'1 4'},s);tx(s,X(3)-6,B-8,'3 = middle',{'text-anchor':'end','font-size':12});
+  const z=S.o.z02??4.31,zz=(z-st.m)/st.sd;el('rect',{x:X(z)-6,y:B-6,width:12,height:12,fill:'#fff',stroke:'#141414','stroke-width':2},s);tx(s,X(z),B+36,`you: ${f2(z)} → z = ${zz>=0?'+':''}${zz.toFixed(2)}`,{'text-anchor':'middle','font-family':'Geist Mono','font-size':12,'font-weight':500})}
+ else tx(s,X(hi-step/2),Y(over)-8,over+' people ≥ 1500 s',{'text-anchor':'end','font-size':11.5});
+ const pins=isA?[
+  {t:'Mean',what:'The average Appeal of all 205 visitors.',num:`M = ${f2(st.m)}`,means:'Above 3, the middle of the 1–5 scale.',next:'How spread out are people? → SD.'},
+  {t:'SD (dashed box)',what:'Standard deviation: the typical distance of a person from the mean.',num:`SD = ${f2(st.sd)} · range ${f2(st.min)}–${f2(st.max)}`,means:`Most people sit between ${f2(st.m-st.sd)} and ${f2(st.m+st.sd)}.`,next:'Is the shape even? → median.'},
+  {t:'Median and shape',what:'Median = the middle person. Skewness near 0 = both sides balanced.',num:`median ${f2(st.med)} · skewness ${st.skew}`,means:'Mean and median are almost the same → the mean is safe to use.',next:'Where does one person stand? → z.'},
+  {t:'z-score (slider)',what:'z = (person − mean) / SD: how many SDs a person is from the average.',num:`z = (x − ${f2(st.m)}) / ${f2(st.sd)}`,means:'z = +1 is one SD above average. Beyond ±2 is rare.',next:'Compare groups on scores like this → 03 t-test.'}]:[
+  {t:'Mean',what:'The average time.',num:`M = ${st.m} s · SD = ${st.sd} s`,means:'The SD is bigger than the mean: times are very spread out.',next:'Compare with the median.'},
+  {t:'Median',what:'The middle person\'s time.',num:`median = ${st.med} s`,means:'Far below the mean, because a few people stayed very long.',next:'Check the shape.'},
+  {t:'Skewed shape',what:'Skewness far from 0 = a long tail on one side.',num:`skewness = ${st.skew} · longest = ${st.max} s`,means:'Very skewed → report the median, not the mean.',next:'Be careful when Time is a Y in 03–05.'}];
+ const pos=isA?[[X(st.m)+(mL?-14:14),T+26],[X(st.m-st.sd)+14,T+4],[X(st.med)+(mL?14:-14),T+26],[X(S.o.z02??4.31),B+56]]:[[X(st.m)+14,T+26],[X(st.med)-14,T+26],[X(700),T+70]];
+ pos.forEach((p,i)=>pin(s,p[0],p[1],i));
+ if(isA){const w=document.createElement('div');w.className='tg';w.innerHTML=`<span class="lab">PICK ONE PERSON'S APPEAL</span><input type="range" min="1" max="5" step="0.05" value="${S.o.z02??4.31}"><span class="mono" id="zv"></span>`;const r=w.querySelector('input');const sh=()=>{const z=(+r.value-st.m)/st.sd;w.querySelector('#zv').textContent=`${(+r.value).toFixed(2)} → z = ${z>=0?'+':''}${z.toFixed(2)} · T = ${(50+10*z).toFixed(0)}`};sh();r.oninput=sh;r.onchange=()=>{S.o.z02=+r.value;S.pin=3;render()};h.appendChild(w)}
+ side(pins,isA?'Mean ± SD. Skewed → median. z = (x − mean) / SD.':'Skewed → report the median.');
+ foot(h,isA?['Transform','Compute Variable: Appeal = MEAN(E01 TO E17)','Analyze','Descriptive Statistics','Frequencies (Statistics + Histogram)','Descriptives: Save standardized values']:['Analyze','Descriptive Statistics','Frequencies: Q18_sec','Statistics: Mean, Median, SD, Skewness'],
+  isA?`Overall appeal was above the midpoint (M = ${f2(st.m)}, SD = ${f2(st.sd)}, n = 205).`:`Time spent was very skewed (median = ${st.med} s, M = ${st.m} s, SD = ${st.sd} s).`);
+}
+/* ---------- 03 ---------- */
+function ch03(h){why(h,'03');const m=S.o.m03;
+ head(h,m=='ind'?'Do two groups of people differ on a score?':m=='pair'?'Do the same people rate two exhibits differently?':'Is the average different from the middle of the scale?',m=='ind'?'Independent t-test. X must have exactly 2 groups: in this data that is Visited and Gender. Y can be any score.':m=='pair'?'Paired t-test: the same 205 people, two scores each.':'One-sample t-test: one group against a fixed number (3).');
+ tog(h,'TEST','m03',[['ind','Independent'],['pair','Paired'],['one','One-sample']]);
+ let pins,iron,clicks,sent,trap='';
+ if(m=='ind'){const x=S.o.x03,y=S.o.y03,t=D.T[x+'|'+y];
+  lvl(h,'L1','Every X with 2 groups × every score');
+  matrix(h,D.X2,c=>XN[c],(c,yy)=>{const r=D.T[c+'|'+yy];return r?(r.levp>=.05?r.p:r.pw):undefined},x,y,(c,yy)=>{S.o.x03=c;S.o.y03=yy;S.pin=0;render()},'p taken from the row Levene points to');
+  lvl(h,'L2',`${XN[x]} → ${YN(y)}`);
+  const box=document.createElement('div');box.className='box';h.appendChild(box);
+  const W=760,H=400,T=34,B=300;const s=el('svg',{viewBox:`0 0 ${W} ${H}`},box);
+  tx(s,56,T-14,YN(y)+' = '+ydef(y),{'font-size':12,fill:'#555'});
+  const Y=strip(s,[[t.lv[0],t.m[0],t.sd[0],t.n[0]],[t.lv[1],t.m[1],t.sd[1],t.n[1]]],x,y,56,T,B,470);
+  const ox=500,eq=t.levp>=.05;
+  [['Levene',`F = ${f2(t.levF)}  Sig. ${fq(t.levp)}`],['Equal var. assumed',`t(${t.df}) = ${f2(t.t)}  Sig. ${fq(t.p)}`],['Not assumed',`t(${t.dfw}) = ${f2(t.tw)}  Sig. ${fq(t.pw)}`]].forEach((r,i)=>{const yy=T+8+i*62,hl=(i==1&&eq)||(i==2&&!eq);el('rect',{x:ox,y:yy,width:250,height:54,fill:hl?'#141414':'#fff',stroke:'#141414','stroke-width':2,...(i==0?{'stroke-dasharray':'6 4'}:{})},s);tx(s,ox+10,yy+21,r[0],{'font-weight':600,fill:hl?'#fff':'#141414'});tx(s,ox+10,yy+42,r[1],{'font-family':'Geist Mono','font-size':12,fill:hl?'#fff':'#141414'})});
+  tx(s,ox,T+8+3*62+10,eq?'Levene ≥ .05 → read the black row':'Levene < .05 → read the black row',{'font-weight':600,'font-size':13});
+  tx(s,ox,T+8+3*62+34,`d = ${f2(t.d)}  (.2 small · .5 medium · .8 large)`,{'font-family':'Geist Mono','font-size':12});
+  const pp=eq?t.p:t.pw,tt=eq?`t(${t.df}) = ${f2(t.t)}`:`t(${t.dfw}) = ${f2(t.tw)}`,A=LB(x,t.lv[0]),Bn=LB(x,t.lv[1]);
+  pin(s,ox+238,T+19,0);pin(s,ox+238,T+8+(eq?1:2)*62+11,1);pin(s,40,Math.min(Y(t.m[0]),Y(t.m[1]))-6,2);pin(s,ox-14,T+8+3*62+30,3);
+  pins=[{t:'Levene first',what:'Checks if the two groups are spread out about the same. It is NOT the result. It only picks the row.',num:`Levene Sig. ${fp(t.levp)}`,means:eq?'≥ .05 → spreads similar → read "Equal variances assumed".':'< .05 → spreads differ → read "Not assumed".',next:'Go to that row → Sig. (2-tailed).'},
+   {t:'Sig. on that row',what:'This p is the answer: is the gap between the two means real?',num:`${tt}, p ${fp(pp)}`,means:sig(pp)?'< .05 → the two groups really differ.':'≥ .05 → no real difference.',next:'Which group is higher? → the means.'},
+   {t:'The means',what:`The average ${YN(y)} of each group (thick lines). One small circle = one person.`,num:`${A} ${f2(t.m[0])} vs ${Bn} ${f2(t.m[1])}`,means:(sig(pp)?`${t.m[1]>t.m[0]?Bn:A} is higher.`:'The gap is small next to the spread of the circles.')+' A minus sign on t only shows which group SPSS listed first.',next:'How big? → d.'},
+   {t:'Effect size d',what:'d = gap ÷ pooled SD: how big the difference is.',num:`d = ${f2(t.d)}`,means:Math.abs(t.d)<.2?'Tiny.':Math.abs(t.d)<.5?'Small.':Math.abs(t.d)<.8?'Medium.':'Large.',next:'X with 3+ groups? → 04.'}];
+  clicks=['Analyze','Compare Means','Independent-Samples T Test',`Test: ${y} · Grouping: ${x}`,`Define Groups: ${t.lv[0]} and ${t.lv[1]}`];
+  sent=sig(pp)?`${YN(y)} differed between ${A} and ${Bn} (M = ${f2(t.m[0])} vs ${f2(t.m[1])}), ${tt}, p ${fp(pp)}, d = ${f2(t.d)}.`:`${YN(y)} did not differ between ${A} and ${Bn} (M = ${f2(t.m[0])} vs ${f2(t.m[1])}), ${tt}, p ${fp(pp)}.`;
+  iron='Levene first → pick the row. Sig. (2-tailed) &lt; .05 → real.';
+  trap=`With ${D.Ys.length*2} tests on the map, about ${Math.round(D.Ys.length*2*.05)} could be black by luck alone. Report the ones you planned, and say how many you tried.${y=='Q18_sec'?' Time is very skewed: treat its t-test with care.':''}`;
+ } else if(m=='pair'){const t=D.paired;const box=document.createElement('div');box.className='box';h.appendChild(box);const W=760,H=370,T=30,B=310;const s=el('svg',{viewBox:`0 0 ${W} ${H}`},box);const Y=v=>B-(v-1)/4*(B-T);
+  [1,2,3,4,5].forEach(v=>{el('line',{x1:150,x2:470,y1:Y(v),y2:Y(v),stroke:'#141414','stroke-width':.6,'stroke-dasharray':'1 4'},s);tx(s,140,Y(v)+4,v,{'text-anchor':'end','font-size':11,'font-family':'Geist Mono'})});
+  P.forEach((p,i)=>{const o=(jit[i]-.5)*14;el('line',{x1:200,x2:420,y1:Y(p[CI.E09])+o,y2:Y(p[CI.E12])+o,stroke:'#141414','stroke-width':.5,'stroke-opacity':.25},s)});
+  el('line',{x1:200,x2:420,y1:Y(t.m1),y2:Y(t.m2),stroke:'#141414','stroke-width':5},s);
+  tx(s,200,B+22,'E09',{'text-anchor':'middle','font-weight':600});tx(s,420,B+22,'E12',{'text-anchor':'middle','font-weight':600});
+  tx(s,190,Y(t.m1)+4,'M = '+f2(t.m1),{'text-anchor':'end','font-family':'Geist Mono','font-size':12.5,'font-weight':500});tx(s,430,Y(t.m2)+4,'M = '+f2(t.m2),{'font-family':'Geist Mono','font-size':12.5,'font-weight':500});
+  tx(s,520,80,'thin line = one person',{'font-size':13});tx(s,520,100,'thick line = the average',{'font-size':13});tx(s,520,150,`t(${t.df}) = ${f2(t.t)}`,{'font-family':'Geist Mono','font-size':14,'font-weight':500});tx(s,520,172,`p ${fp(t.p)}`,{'font-family':'Geist Mono','font-size':14,'font-weight':500});
+  pin(s,175,55,0);pin(s,310,(Y(t.m1)+Y(t.m2))/2-22,1);pin(s,505,160,2);
+  pins=[{t:'Same people, two scores',what:'Each person rated both E09 and E12. We compare the two answers of the same person.',num:'205 people · 205 pairs',means:'Not two groups of people → Paired, not Independent.',next:'Look at the averages.'},
+   {t:'The two means',what:'The average rating of E09 and of E12.',num:`E09 ${f2(t.m1)} vs E12 ${f2(t.m2)}`,means:'The thick line goes down: E12 was rated lower.',next:'Is the drop real? → p.'},
+   {t:'Paired t and p',what:'The test takes each person\'s difference (E09 − E12), then asks if the average difference is bigger than luck.',num:`t(${t.df}) = ${f2(t.t)}, p ${fp(t.p)}`,means:'< .05 → the same visitors really liked E09 more than E12.',next:'Pick pairs you can explain: same people, same 1–5 scale.'}];
+  clicks=['Analyze','Compare Means','Paired-Samples T Test','Pair 1: E09 and E12'];sent=`The same visitors rated E09 higher than E12 (M = ${f2(t.m1)} vs ${f2(t.m2)}), t(${t.df}) = ${f2(t.t)}, p ${fp(t.p)}.`;iron='Same people, two scores → Paired. Sig. &lt; .05 → real.';
+ } else {const t=D.onesample;const box=document.createElement('div');box.className='box';h.appendChild(box);const W=760,H=250,L=60,Rr=720;const s=el('svg',{viewBox:`0 0 ${W} ${H}`},box);const X=v=>L+(v-1)/4*(Rr-L);
+  [1,2,3,4,5].forEach(v=>tx(s,X(v),215,v,{'text-anchor':'middle','font-size':11.5,'font-family':'Geist Mono'}));
+  P.forEach((p,i)=>el('circle',{cx:X(p[CI.Appeal]),cy:88+jit[i]*90,r:2.4,fill:'none',stroke:'#141414','stroke-width':.8},s));
+  el('line',{x1:X(3),x2:X(3),y1:60,y2:195,stroke:'#141414','stroke-width':2,'stroke-dasharray':'6 4'},s);tx(s,X(3),50,'test value 3',{'text-anchor':'middle','font-weight':600});
+  el('line',{x1:X(t.m),x2:X(t.m),y1:60,y2:195,stroke:'#141414','stroke-width':4},s);tx(s,X(t.m),50,'M = '+f2(t.m),{'text-anchor':'middle','font-family':'Geist Mono','font-size':12.5,'font-weight':500});
+  tx(s,L,240,`t(${t.df}) = ${f2(t.t)}, p ${fp(t.p)} · difference = ${f2(t.m-3)}`,{'font-family':'Geist Mono','font-size':13,'font-weight':500});
+  pin(s,X(3)-18,70,0);pin(s,X(t.m)+18,70,1);pin(s,L-18,235,2);
+  pins=[{t:'Test value',what:'A fixed number to compare with. On 1–5, 3 is the middle.',num:'Test Value = 3',means:'We ask: is the average different from neutral?',next:'Look at the mean.'},
+   {t:'The mean',what:'Average Appeal of all visitors (one circle = one person).',num:`M = ${f2(t.m)}`,means:`${f2(t.m-3)} above the middle.`,next:'Is that real? → p.'},
+   {t:'t and p',what:'Compares one mean with the fixed number.',num:`t(${t.df}) = ${f2(t.t)}, p ${fp(t.p)}`,means:'< .05 → visitors liked it more than neutral.',next:'X with 3+ groups → 04.'}];
+  clicks=['Analyze','Compare Means','One-Sample T Test','Test Variable: Appeal','Test Value: 3'];sent=`Appeal was above the scale midpoint (M = ${f2(t.m)}), t(${t.df}) = ${f2(t.t)}, p ${fp(t.p)}.`;iron='One group vs a number → One-sample. Sig. &lt; .05 → real.';}
+ side(pins,iron,trap);foot(h,clicks,sent);
+}
+/* ---------- 04 ---------- */
+function ch04(h){why(h,'04');const x=S.o.x04,y=S.o.y04,a=D.A[x+'|'+y];
+ head(h,'Do groups of people differ on a score?',`One-way ANOVA. X has 3 or more groups: ${D.X3.map(c=>XN[c]).join(', ')}. Y can be any score.`);
+ lvl(h,'L1','Every X with 3+ groups × every score');
+ matrix(h,D.X3,c=>XN[c],(c,yy)=>{const r=D.A[c+'|'+yy];return r?r.p:undefined},x,y,(c,yy)=>{S.o.x04=c;S.o.y04=yy;S.pin=0;render()},'p from the ANOVA F test');
+ lvl(h,'L2',`${XN[x]} → ${YN(y)}`);
+ const box=document.createElement('div');box.className='box';h.appendChild(box);
+ const W=760,H=410,L=56,T=34,B=300;const s=el('svg',{viewBox:`0 0 ${W} ${H}`},box);tx(s,L,T-14,YN(y)+' = '+ydef(y),{'font-size':12,fill:'#555'});
+ strip(s,a.g,x,y,L,T,B,W-20);
+ const sm={'font-family':'Geist Mono','font-size':12.5,'font-weight':500};tx(s,L+16,H-14,`Levene p ${fq(a.levp)}`,sm);tx(s,L+200,H-14,`F(${a.df1}, ${a.df2}) = ${f2(a.F)}, p ${fp(a.p)}`,sm);tx(s,L+520,H-14,`η² = ${f2n(a.eta)}`,sm);
+ pin(s,L,H-18,0);pin(s,L+184,H-18,1);pin(s,L+504,H-18,2);pin(s,W-24,T+4,3);
+ const sp=a.pairs.filter(p=>sig(p[3])||sig(p[4])),small=a.g.filter(g=>g[3]<20);
+ const pins=[{t:'Levene',what:'Checks if the groups are spread out about the same.',num:`Levene Sig. ${fp(a.levp)}`,means:a.levp>=.05?'≥ .05 → fine, use the normal F.':'< .05 → spreads differ; also tick Welch in Options.',next:'Read the ANOVA table.'},
+  {t:'F and p',what:'F compares the gaps between group means with the spread inside groups. One test for all groups at once.',num:`F(${a.df1}, ${a.df2}) = ${f2(a.F)}, p ${fp(a.p)}`,means:sig(a.p)?'< .05 → at least one group differs. F does not say which.':'≥ .05 → the groups do not really differ. Stop here.',next:sig(a.p)?'Which pair? → post hoc.':'No post hoc needed.'},
+  {t:'η² (eta squared)',what:`Share of the differences in ${YN(y)} that the groups explain.`,num:`η² = ${f2n(a.eta)} (${(a.eta*100).toFixed(1)}%)`,means:'A small share is normal in surveys. Say it as it is.',next:'Look at the pairs.'},
+  {t:'Post hoc pairs',what:'Scheffe and Tukey test every pair. Scheffe is stricter. See the table below.',num:sp.length?sp.map(p=>`${LB(x,p[0])} vs ${LB(x,p[1])}: Tukey ${fq(p[3])}, Scheffe ${fq(p[4])}`).join(' · '):'No pair below .05',means:sp.length?(sp.some(p=>!sig(p[4]))?'The two tests disagree on some pairs → say "borderline".':'Both tests agree.'):'No pair clearly differs.',next:'Two category X at once? → 05.'}];
+ const tb=document.createElement('table');tb.className='pt';tb.innerHTML='<tr><th>PAIR</th><th>DIFF</th><th>TUKEY p</th><th>SCHEFFE p</th></tr>'+a.pairs.map(p=>`<tr class="${(sig(p[3])||sig(p[4]))?'hl':''}"><td>${LB(x,p[0])} vs ${LB(x,p[1])}</td><td class="m">${f2(p[2])}</td><td class="m">${fq(p[3])}</td><td class="m">${fq(p[4])}</td></tr>`).join('');h.appendChild(tb);
+ side(pins,'F says "some groups differ". Post hoc says which pair.',(small.length?`Small groups: ${small.map(g=>`${LB(x,g[0])} (n ${g[3]})`).join(', ')}. They rarely reach p &lt; .05; say so. `:'')+`With ${D.X3.length*D.Ys.length} tests on the map, about ${Math.round(D.X3.length*D.Ys.length*.05)} could be black by luck alone.`);
+ foot(h,['Analyze','Compare Means','One-Way ANOVA',`Dependent: ${y} · Factor: ${x}`,'Post Hoc: Scheffe, Tukey','Options: Descriptive, Homogeneity, Welch, Means plot'],
+  sig(a.p)?`${YN(y)} differed by ${XN[x]}, F(${a.df1}, ${a.df2}) = ${f2(a.F)}, p ${fp(a.p)}, η² = ${f2n(a.eta)}.${sp.length?' Post hoc: '+sp.map(p=>`${LB(x,p[0])} vs ${LB(x,p[1])} (Tukey p ${fp(p[3])}, Scheffe p ${fp(p[4])})`).join('; ')+'.':''}`:`${YN(y)} did not differ by ${XN[x]}, F(${a.df1}, ${a.df2}) = ${f2(a.F)}, p ${fp(a.p)}.`);
+}
+/* ---------- 05 ---------- */
+function twKey(a,b,y){const i=D.XA.indexOf(a),j=D.XA.indexOf(b);return i<j?[a,b,y,false]:[b,a,y,true]}
+function ch05(h){why(h,'05');const a=S.o.a05,b=S.o.b05,y=S.o.y05;const [k1,k2,,sw]=twKey(a,b,y);const r=D.TW[k1+'|'+k2+'|'+y];
+ head(h,'Do two category X, together, change a score?','Two-way ANOVA (SPSS: Univariate). Pick X1 (the lines), then click a cell: column = X2 (the axis), row = Y. Cell = p of the X1 × X2 interaction row.');
+ tog(h,'X1 (LINES)','a05',D.XA.map(c=>[c,XN[c]]));
+ if(a==b){S.o.b05=D.XA.find(c=>c!=a);return render()}
+ lvl(h,'L1',`${XN[a]} × every other X, interaction p`);
+ matrix(h,D.XA.filter(c=>c!=a),c=>XN[c],(c,yy)=>{const [p1,p2]=twKey(a,c,yy);const rr=D.TW[p1+'|'+p2+'|'+yy];return rr?rr.rows[2][2]:undefined},b,y,(c,yy)=>{S.o.b05=c;S.o.y05=yy;S.pin=0;render()},'p of the A × B row · “·” = some pair of groups has nobody in it, so it cannot be tested');
+ lvl(h,'L2',`${XN[a]} × ${XN[b]} → ${YN(y)}`);
+ const box=document.createElement('div');box.className='box';h.appendChild(box);
+ if(!r){box.textContent='This combination could not be computed.';return}
+ const I=r.rows[2],RA=sw?r.rows[1]:r.rows[0],RB=sw?r.rows[0]:r.rows[1];
+ const cell=(va,vb)=>r.cells.find(c=>sw?(c[0]==vb&&c[1]==va):(c[0]==va&&c[1]==vb));
+ const la=[...new Set(r.cells.map(c=>sw?c[1]:c[0]))].sort((p,q)=>p-q),lb=[...new Set(r.cells.map(c=>sw?c[0]:c[1]))].sort((p,q)=>p-q);
+ const W=760,H=420,T=58,B=300,L=60,R2=460;const s=el('svg',{viewBox:`0 0 ${W} ${H}`},box);
+ const ms=r.cells.map(c=>c[2]);let lo=Math.floor(Math.min(...ms)*2)/2-.25,hi=Math.ceil(Math.max(...ms)*2)/2+.25;if(y=='Q18_sec'){lo=Math.min(...ms)*.9;hi=Math.max(...ms)*1.1}
+ const Y=v=>B-(v-lo)/(hi-lo)*(B-T),X=i=>L+30+(lb.length==1?0:i*(R2-L-60)/(lb.length-1));
+ const gt=y=='Q18_sec'?[lo,(lo+hi)/2,hi]:(()=>{const a=[];for(let v=Math.ceil(lo*2)/2;v<=hi;v+=.5)a.push(v);return a})();
+ gt.forEach(v=>{el('line',{x1:L,x2:R2,y1:Y(v),y2:Y(v),stroke:'#141414','stroke-width':.6,'stroke-dasharray':'1 4'},s);tx(s,L-8,Y(v)+4,y=='Q18_sec'?Math.round(v):v.toFixed(1),{'text-anchor':'end','font-size':11,'font-family':'Geist Mono'})});
+ const dash=['none','8 5','2 4','10 4 2 4','14 6'];
+ la.forEach((va,i)=>{const pts=lb.map((vb,j)=>{const c=cell(va,vb);return c?[X(j),Y(c[2]),c]:null}).filter(Boolean);
+  el('polyline',{points:pts.map(p=>p[0]+','+p[1]).join(' '),fill:'none',stroke:'#141414','stroke-width':2.5,'stroke-dasharray':dash[i%5]},s);
+  pts.forEach(p=>{el('rect',{x:p[0]-5,y:p[1]-5,width:10,height:10,fill:i==0?'#141414':'#fff',stroke:'#141414','stroke-width':2},s);if(la.length<=2&&lb.length<=3)tx(s,p[0]+9,p[1]+(i==0?-8:16),`${f2(p[2][2])} (n ${p[2][3]})`,{'font-family':'Geist Mono','font-size':11.5,'font-weight':500})});
+  const ly=T-40+Math.floor(i/3)*16,lx=L-30+(i%3)*155;el('line',{x1:lx,x2:lx+26,y1:ly,y2:ly,stroke:'#141414','stroke-width':2.5,'stroke-dasharray':dash[i%5]},s);tx(s,lx+32,ly+4,String(LB(a,va)),{'font-size':12,'font-weight':600})});
+ lb.forEach((vb,j)=>{const nm=String(LB(b,vb));tx(s,X(j),B+20,nm.length>14?nm.slice(0,13)+'…':nm,{'text-anchor':'middle','font-size':12,'font-weight':600})});tx(s,(L+R2)/2,B+42,XN[b]+' →',{'text-anchor':'middle','font-size':12,fill:'#555'});
+ const ox=490;tx(s,ox,T-14,'Tests of Between-Subjects Effects',{'font-size':11.5,fill:'#555'});
+ [[XN[a]+' × '+XN[b],I],[XN[b],RB],[XN[a],RA]].forEach(([nm,rw],i)=>{const yy=T+i*62,hl=i==0;el('rect',{x:ox,y:yy,width:262,height:54,fill:hl?'#141414':'#fff',stroke:'#141414','stroke-width':2},s);tx(s,ox+10,yy+21,nm,{'font-weight':600,fill:hl?'#fff':'#141414','font-size':13});tx(s,ox+10,yy+42,`F(${rw[1]}, ${r.dfr}) = ${f2(rw[0])}  p ${fq(rw[2])}`,{'font-family':'Geist Mono','font-size':12,fill:hl?'#fff':'#141414'})});
+ tx(s,ox,T+3*62+12,`Corrected Model F(${r.dfm}, ${r.dfr}) = ${f2(r.F)}`,{'font-family':'Geist Mono','font-size':12});tx(s,ox,T+3*62+30,`p ${fp(r.p)} · R² = ${f2n(r.r2)}`,{'font-family':'Geist Mono','font-size':12});
+ pin(s,ox+250,T+11,0);pin(s,L+8,T-2,1);pin(s,ox+250,T+73,2);pin(s,ox-16,T+3*62+16,3);
+ const pins=[{t:'Interaction row first',what:`${XN[a]} × ${XN[b]} asks: does the effect of ${XN[b]} depend on ${XN[a]}?`,num:`F(${I[1]}, ${r.dfr}) = ${f2(I[0])}, p ${fp(I[2])}`,means:sig(I[2])?`< .05 → yes, a joint effect: ${XN[b]} works differently for different ${XN[a]} groups.`:`≥ .05 → no joint effect: ${XN[b]} works about the same for every ${XN[a]} group.`,next:'See it in the lines.'},
+  {t:'Read the lines',what:`One line per ${XN[a]} group. Parallel lines = no interaction. Crossing or spreading lines = interaction.`,num:la.map(va=>`${LB(a,va)}: `+lb.map(vb=>{const c=cell(va,vb);return c?f2(c[2]):'–'}).join(' → ')).join(' · '),means:sig(I[2])?'The lines are not parallel.':'The lines run roughly parallel.',next:'Then the main effects.'},
+  {t:'Main effects',what:'Each X on its own, averaged over the other.',num:`${XN[b]} p ${fp(RB[2])} · ${XN[a]} p ${fp(RA[2])}`,means:sig(I[2])?'The interaction is real, so say "it depends" when you report a main effect.':`${XN[b]} ${sig(RB[2])?'matters':'does not matter'}. ${XN[a]} ${sig(RA[2])?'matters':'does not matter'}.`,next:'Whole model → Corrected Model and R².'},
+  {t:'Corrected Model and R²',what:`All X together. R² = share of ${YN(y)} the model explains.`,num:`F(${r.dfm}, ${r.dfr}) = ${f2(r.F)}, p ${fp(r.p)}, R² = ${f2n(r.r2)}`,means:`The model explains ${(r.r2*100).toFixed(1)}% of the differences.`,next:'Write the slide sentence below.'}];
+ const warn=[];if(!r.full)warn.push('Some combinations of the two X have nobody in them, so the result is not reliable.');if(r.small)warn.push(`${r.small} cell(s) have fewer than 5 people.`);warn.push(`The map holds ${(D.XA.length-1)*D.Ys.length} tests for this X1; about ${Math.round((D.XA.length-1)*D.Ys.length*.05)} could be black by luck.`);
+ side(pins,'Read the A × B row first. If p &lt; .05 → every main effect needs "it depends".',warn.join(' '));
+ foot(h,['Analyze','General Linear Model','Univariate',`Dependent: ${y}`,`Fixed Factors: ${a}, ${b}`,`Plots: ${b} on axis, ${a} as lines`,'Options: Descriptives, Effect size'],
+  sig(I[2])?`${XN[a]} and ${XN[b]} interacted on ${YN(y)}, F(${I[1]}, ${r.dfr}) = ${f2(I[0])}, p ${fp(I[2])}.`:`There was no ${XN[a]} × ${XN[b]} interaction on ${YN(y)}, F(${I[1]}, ${r.dfr}) = ${f2(I[0])}, p ${fp(I[2])}. ${XN[b]}: p ${fp(RB[2])}; ${XN[a]}: p ${fp(RA[2])}.`);
+}
+function render(){nav();const h=document.getElementById('sec');h.innerHTML='';({'99':ch99,'00':ch00,'02':ch02,'03':ch03,'04':ch04,'05':ch05})[S.ch](h)}
+render();
+}
+</script></body></html>
