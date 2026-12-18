@@ -1,0 +1,25 @@
+# kit/: rebuild the TeamLab pages
+
+```
+pip install -r requirements.txt
+openssl enc -d -aes-256-cbc -pbkdf2 -in data/teamlab_answers.csv.enc -out data/teamlab_answers.csv   # ask Soraya for the password
+bash run_all.sh        # ~1.5 min  ->  out/teach.html and out/journey.html
+python3 check.py       # opens both headless, expect "errors: none" twice  (playwright install chromium, once)
+bash encrypt.sh "<password>"   # -> out/locked/  (needs Node; this is what goes on the public repo)
+```
+
+Open `out/teach.html` or `out/journey.html` directly in a browser to preview (they work offline except for the web fonts).
+
+| File | Job |
+|---|---|
+| `config.py` | **The only file most edits need.** Variables, five groups, AMOS model, K-means pair and k, highlighted results, labels. |
+| `common.py` | Loads the data and builds the Appeal and taste scores. |
+| `00_base.py` ... `04_kmeans.py` | The statistics, one step per group of chapters (see `docs/STAT_MAP.md`). Each writes a json into `out/`. |
+| `05_build.py` + `journey_data.py` | Merge the json, fill the page templates, write the two pages. |
+| `templates/teach_template.html` | Comprehensive page (`__DATA__` is replaced by the data). |
+| `templates/journey_template.html` | Present page (`__J__` = slide sentences, `__M__` = chart data). |
+| `check.py` | Headless open of both pages, reports JS errors. |
+| `encrypt.sh` | staticrypt lock before pushing. |
+| `docs/` | Data dictionary, chapter map, TA requirements, recipes for common changes. |
+
+Python 3.13 was used. Results from the scripts were checked against SPSS-style logic (Levene, Welch, Tukey, Scheffe) but not against SPSS output. CFA/SEM come from `semopy`, not AMOS.

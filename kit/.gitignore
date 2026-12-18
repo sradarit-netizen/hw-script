@@ -1,0 +1,5 @@
+data/teamlab_answers.csv
+out/*
+!out/.gitkeep
+__pycache__/
+*.sav
