@@ -1,22 +1,30 @@
-# Prompt to paste into a new Claude chat
+# Edit this project in your own Claude
 
-How to use
-1. Open a new Claude chat (a Project is best), or Claude Code in a clone of this repo.
-2. Give it this repo (clone it, or attach the zip). `CLAUDE.md` holds all the context.
-3. Decrypt the data (`kit/data/README.md`, ask Soraya for the password).
-4. Paste the block below and replace the line marked CHANGE.
+You need **no password**. You need one file: **`TeamLab_Questionnaire_clean.sav`** (ask Soraya in the group chat).
+
+1. On GitHub: **Code → Download ZIP**. Always download a fresh copy. Do not reuse an old folder.
+2. Open a new Claude chat and upload **two files**: the ZIP and the `.sav`.
+3. Paste the block below. Change the line marked CHANGE.
+4. Send the ZIP Claude gives you back to Soraya. She locks and publishes it.
 
 ---
 
-Read `CLAUDE.md`, then `kit/README.md`, `kit/config.py` and `kit/docs/HOW_TO_CHANGE.md`. This is our NTUT Research Method final (TeamLab questionnaire, n = 205). The pages are rebuilt by the scripts in `kit/`.
+I uploaded two files: the `hw-script` ZIP and our questionnaire `.sav`. Unzip the project and read `CLAUDE.md`, `kit/README.md`, `kit/config.py` and `kit/docs/HOW_TO_CHANGE.md`. This is our NTUT Research Method final (TeamLab questionnaire, n = 205).
 
-**CHANGE:** <describe what you want, for example "use Drawing and Exploratory for K-means with k = 3", or "add a path from Gender to Immersive in the SEM", or "highlight Field and Education in the crosstab on the present page">
+**CHANGE:** <describe what you want, for example "add six more crosstabs to page 01 of the present page: Gender × Education, ...">
 
 Work like this:
-1. Say in one line what you will do, then start. Do not ask me to approve a plan.
-2. Edit `kit/config.py` first. Only edit scripts or templates when config cannot do it, and tell me why.
-3. Run `bash kit/run_all.sh` and `python3 kit/check.py`. Print the key numbers you changed.
-4. Open the pages in Playwright, screenshot the chapters you touched and fix overlaps or clipped text. Look at the screenshots.
-5. Keep every rule in `CLAUDE.md`: black and white, never swap fonts, no names, emails or IDs anywhere, every number computed from the data, never touch `index.html`.
-6. Tell me plainly what the AMOS numbers are (Python with the AMOS formulas, not AMOS itself) and anything that still needs a hand edit (for example the chapter-12 diagram).
-7. When it is done, lock with `kit/encrypt.sh`, but wait for me to give you the password. Do not push the unlocked pages, the decrypted CSV, or any file with per-person rows.
+1. Use the `.sav` I uploaded. Do not decrypt anything and do not ask me for a password.
+2. Run `pip install -r kit/requirements.txt`, then `bash kit/run_all.sh <full path to the .sav>` once BEFORE changing anything. It must say `CHECK: identical to the class file`. If it says anything else, stop and tell me.
+3. Say in one line what you will do, then start. Edit `kit/config.py` first. Only edit scripts or templates when config cannot do it, and tell me why.
+4. Run `bash kit/run_all.sh <path>` and `python3 kit/check.py` again. Print the key numbers you changed so I can compare them with my SPSS output.
+5. Screenshot the chapters you touched and fix overlaps or clipped text. Look at the screenshots.
+6. Keep every rule in `CLAUDE.md`: numbers must match SPSS, black and white, never swap fonts, no names, emails or IDs, never touch `index.html`.
+7. Do not lock, commit or push. Give me one ZIP with: `kit/out/teach.html`, `kit/out/journey.html`, every file in `kit/` that you changed, and a short `CHANGES.md` (what changed, which numbers, what still needs a hand edit). Leave out the `.sav` and `teamlab_answers.csv`.
+
+---
+
+**The two HTML files in that ZIP are not locked and contain everyone's answers.** Send them privately. Never upload them to GitHub or a public link.
+
+## For Soraya: publish a teammate's ZIP
+Give the ZIP to Claude and say: "Merge this into hw-script, rebuild, check, lock with `kit/encrypt.sh`, push." Merge one teammate at a time.

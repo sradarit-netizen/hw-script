@@ -2,10 +2,9 @@
 
 ```
 pip install -r requirements.txt
-openssl enc -d -aes-256-cbc -pbkdf2 -in data/teamlab_answers.csv.enc -out data/teamlab_answers.csv   # ask Soraya for the password
-bash run_all.sh        # ~3 min  ->  out/teach.html and out/journey.html
+bash run_all.sh path/to/TeamLab_Questionnaire_clean.sav   # no password needed; ~3 min  ->  out/teach.html and out/journey.html
 python3 check.py       # opens both headless, expect "errors: none" twice  (playwright install chromium, once)
-bash encrypt.sh "<password>"   # -> out/locked/  (needs Node; this is what goes on the public repo)
+bash encrypt.sh "<password>"   # Soraya only, before publishing -> out/locked/  (needs Node)
 ```
 
 Open `out/teach.html` or `out/journey.html` directly in a browser to preview (they work offline except for the web fonts).
@@ -13,6 +12,7 @@ Open `out/teach.html` or `out/journey.html` directly in a browser to preview (th
 | File | Job |
 |---|---|
 | `config.py` | **The only file most edits need.** Variables, five groups, AMOS model, K-means pair and k, highlighted results, labels. |
+| `prepare_data.py` | Reads the uploaded .sav / .csv, keeps the 29 answer columns, checks it is the class file. |
 | `common.py` | Loads the data and builds the Appeal and taste scores. |
 | `00_base.py` ... `04_kmeans.py` | The statistics, one step per group of chapters (see `docs/STAT_MAP.md`). Each writes a json into `out/`. |
 | `05_build.py` + `journey_data.py` | Merge the json, fill the page templates, write the two pages. |

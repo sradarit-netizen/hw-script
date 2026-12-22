@@ -9,4 +9,4 @@
 | `PROMPT.md` | Prompt to paste into a new chat to make changes |
 | `kit/` | Scripts, templates, config, encrypted data and docs to rebuild both pages |
 
-To change a variable, the K-means pair or the AMOS model: clone this repo, decrypt the data (`kit/data/README.md`), edit `kit/config.py`, run `bash kit/run_all.sh`. Full steps in `kit/README.md`.
+To change a variable, the K-means pair or the AMOS model: follow `PROMPT.md` (upload the ZIP and the questionnaire `.sav` to your own Claude, no password needed). By hand: `bash kit/run_all.sh path/to/file.sav`, edit `kit/config.py`, run it again. Full steps in `kit/README.md`.

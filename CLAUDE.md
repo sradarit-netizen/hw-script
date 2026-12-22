@@ -20,7 +20,8 @@ Visitors to a TeamLab exhibition rated 17 exhibits (E01-E17, 1-5). The 17 items 
 
 ## How the build works
 ```
-data/teamlab_answers.csv  (decrypt first, see kit/data/README.md)
+the questionnaire .sav the user uploaded (no password needed)
+   -> prepare_data.py data/teamlab_answers.csv  (29 answer columns, checked against the class file)
    -> 00_base.py      base.json   (descriptives, t-test, one-way, two-way)
    -> 01_advanced.py  part1.json  (crosstab, correlation, regressions, curves)
    -> 02_efa.py       part2.json  (EFA)
@@ -29,12 +30,12 @@ data/teamlab_answers.csv  (decrypt first, see kit/data/README.md)
    -> 05_build.py     out/teach.html + out/journey.html
         uses templates/*.html (the page code) and journey_data.py (slide sentences + chart data)
 ```
-`bash kit/run_all.sh` runs all of it (about 3 min). Everything user-editable is in **`kit/config.py`**. Read it before anything else.
+`bash kit/run_all.sh path/to/file.sav` runs all of it (about 3 min). Everything user-editable is in **`kit/config.py`**. Read it before anything else.
 
 ## Rules that must hold (do not break these)
 **Privacy**
 - Never put names, emails, IDs, timestamps or free text in a page or in git. Per-person rows hold answers only.
-- The repo is public. The pages contain everyone's answers, so **lock them with `kit/encrypt.sh` before pushing**. Never commit the decrypted CSV, a `.sav`, or `out/*.html`. Never write the password in any file. Ask Soraya for it.
+- The repo is public. The pages contain everyone's answers, so **lock them with `kit/encrypt.sh` before pushing**. Never commit the decrypted CSV, a `.sav`, or `out/*.html`. Never write the password in any file. Only Soraya locks and publishes.
 - Never touch `index.html`.
 
 **Style (B/W study print)**
@@ -59,9 +60,9 @@ data/teamlab_answers.csv  (decrypt first, see kit/data/README.md)
 
 ## When you change something
 1. Edit `kit/config.py` (or a script / template).
-2. `bash kit/run_all.sh`, then `python3 kit/check.py` (headless open, must print `errors: none` twice).
+2. `bash kit/run_all.sh path/to/file.sav` (must print `CHECK: identical to the class file`), then `python3 kit/check.py` (headless open, must print `errors: none` twice).
 3. Look at the pages (Playwright screenshots) for overlaps and clipped labels. Look, do not assume.
-4. `bash kit/encrypt.sh "<password>"`, copy `out/locked/teach.html` and `out/locked/journey.html` to the repo root, commit, push.
+4. **Teammate:** stop here and hand over a ZIP, as in `PROMPT.md`. Do not ask for the password. **Soraya only:** `bash kit/encrypt.sh "<password>"`, copy `out/locked/teach.html` and `out/locked/journey.html` to the repo root, commit, push.
 5. GitHub Pages needs a minute or two, then a hard refresh.
 
 Common edits with exact steps: `kit/docs/HOW_TO_CHANGE.md`. A ready prompt to paste into a new chat: `PROMPT.md`.

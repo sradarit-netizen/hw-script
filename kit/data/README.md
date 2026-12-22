@@ -1,15 +1,11 @@
 # data/
 
-`teamlab_answers.csv.enc` = the questionnaire (n = 205), answers only: no ID, name, email, timestamp or free text.
-It is still encrypted because this repo is public. Ask Soraya for the password, then:
+**Teammates: you do not need the password.** Use the class file `TeamLab_Questionnaire_clean.sav`:
 
 ```
-openssl enc -d -aes-256-cbc -pbkdf2 -in data/teamlab_answers.csv.enc -out data/teamlab_answers.csv
+bash kit/run_all.sh path/to/TeamLab_Questionnaire_clean.sav
 ```
 
-**Never commit the decrypted `teamlab_answers.csv`** (it is in `.gitignore`).
+`prepare_data.py` keeps the 29 answer columns (11 category variables, 17 exhibit ratings E01-E17, `Q18_sec`), drops everything else, and writes `teamlab_answers.csv` here. Git ignores it. **Never commit it.** Dictionary: `../docs/DATA_DICTIONARY.md`.
 
-29 columns: 11 category variables, 17 exhibit ratings E01-E17 (1-5), and `Q18_sec` (seconds on the form, 2 missing).
-Dictionary: `../docs/DATA_DICTIONARY.md`.
-
-Want to use a different file, such as the original `.sav`? `export TEAMLAB_DATA=path/to/file.sav` before running. Column names must match `config.py`.
+`teamlab_answers.csv.enc` is Soraya's encrypted backup of the same answers.

@@ -1,4 +1,6 @@
-data/teamlab_answers.csv
+data/*
+!data/README.md
+!data/teamlab_answers.csv.enc
 out/*
 !out/.gitkeep
 __pycache__/

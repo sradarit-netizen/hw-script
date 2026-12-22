@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Rebuild everything from data/teamlab_answers.csv (about 1.5 min).   Usage: bash run_all.sh
-set -e
+# Rebuild everything (about 3 min).   Usage: bash run_all.sh [path/to/questionnaire.sav]
+set -e -o pipefail
 cd "$(dirname "$0")"
-[ -f data/teamlab_answers.csv ] || { echo "Missing data/teamlab_answers.csv. Decrypt it first (see data/README.md)."; exit 1; }
-for s in 00_base 01_advanced 02_efa 03_amos 04_kmeans 05_build; do echo "== $s"; python3 $s.py 2>&1 | grep -v -i warning || true; done
+PY=$(command -v python3 || command -v python)
+if [ -z "$TEAMLAB_DATA" ]; then "$PY" prepare_data.py "$@"; fi
+for s in 00_base 01_advanced 02_efa 03_amos 04_kmeans 05_build; do echo "== $s"; "$PY" -W ignore $s.py || { echo "STOPPED at $s.py: fix this before using the pages."; exit 1; }; done
 echo "Done: out/teach.html (comprehensive) and out/journey.html (present)."
-echo "Check for JS errors:  python3 check.py"
+echo "Check for JS errors:  $PY check.py"
