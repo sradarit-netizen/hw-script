@@ -36,9 +36,9 @@ J=dict(
  s08=f"Compared with {LV(dx,dref)}, {LV(dx,dl)} score {gr['B']:+.2f} on {N(dy)} ({pp(gr['p'])}), other predictors held fixed.",
  s09=f"{N(cvx)} vs {N(cvy)}: R² = {cv['linear']['r2']:.2f} as a line, {bestcv:.2f} at best. The curve does not bend in a useful way.",
  s10=f"The 17 exhibit ratings fall into five taste groups; five eigenvalues above 1 carry {d['EFA']['cum']:.0f}% of the variance (KMO = {d['EFA']['kmo']:.2f}).",
- s11=f"The five-group model fits moderately (CFI = {cf['cfi']:.2f}, RMSEA = {cf['rmsea']:.2f}), far better than one general factor (CFI = {cfo['cfi']:.2f}).",
+ s11=f"The five-group model fits moderately (CFI = {cf['cfi']:.3f}, RMSEA = {cf['rmsea']:.3f}), far better than one general factor (CFI = {cfo['cfi']:.3f}).",
  s12=' and '.join(f"{N(p[0])} → {N(p[1])} (β = {p[2]:.2f}, {pp(p[3])})" for p in [q for q in d['SEM']['paths'] if q[0] not in _G][:2]),
- s13=f"Clustering on {' and '.join(d['KM']['pair'])} gives {len(sizes)} types ({' · '.join(map(str,sizes))} people). They also differ on {oth['y']}, which was not used to cluster: {oth['m'][0]:.2f} → {oth['m'][-1]:.2f} (F({oth['df1']}, {oth['df2']}) = {oth['F']:.1f}, {pp(oth['p'])}).",
+ s13=f"Clustering on {' and '.join(d['KM']['pair'])} gives {len(sizes)} types ({' · '.join(map(str,sizes))} people). They also differ on {oth['y']}, which was not used to cluster: from {min(oth['m']):.2f} ({km['names'][oth['m'].index(min(oth['m']))]}) to {max(oth['m']):.2f} ({km['names'][oth['m'].index(max(oth['m']))]}), F({oth['df1']}, {oth['df2']}) = {oth['F']:.1f}, {pp(oth['p'])}.",
  cnt={k:d['CNT'][k] for k in ['Q1_Visited','Gender','Education','Field_group','GroupSize','ExhibitsYear','TimeAtExhibit']})
 for k,v in J.items():
     if k.startswith('s'): print(k,v)
@@ -69,7 +69,7 @@ M=dict(
  efa=dict(ev=d['EFA']['ev'],kmo=d['EFA']['kmo'],bart=d['EFA']['bart'],df=d['EFA']['bartdf'],bp=d['EFA']['bartp'],cum=d['EFA']['cum'],cumx=d['EFA']['cumx'],U=d['EFA']['U'],iters=d['EFA']['iters'],nm=[EXNAME[e] for e in d['EFA']['items']],items=d['EFA']['items']),
  cf=dict(tli=cf['tli'],chi=cf['chi2'],df=cf['df'],cfi=cf['cfi'],rmsea=cf['rmsea'],srmr=cf['srmr']),cf1=dict(chi=cfo['chi2'],df=cfo['df'],tli=cfo['tli'],cfi=cfo['cfi'],rmsea=cfo['rmsea'],srmr=cfo['srmr']),
  se=dict(cfi=d['SEM']['fit']['cfi'],rmsea=d['SEM']['fit']['rmsea'],p=[[p[2],p[3]] for p in d['SEM']['paths']]),
- knames=km['names'],km=[dict(n=c['n'],mean=c['mean'],vis=c['vis'],z=c['z']) for c in km['cl']],tastes=d['KM']['tastes'],km2=dict(p=km['ps']['Q1_Visited']['p']),kan=km['an'],kpair=d['KM']['pair'])
+ knames=km['names'],km=[dict(n=c['n'],mean=c['mean'],vis=c['vis'],z=c['z']) for c in km['cl']],tastes=d['KM']['tastes'],km2=dict(p=km['ps']['Q1_Visited']['p']),kan=km['an'],kq=km['sq'],koth=oth,cload=d['CFA']['load'],amosimg='data:image/jpeg;base64,'+__import__('base64').b64encode(open('assets/amos_cfa_5groups.jpg','rb').read()).decode(),kpair=d['KM']['pair'])
 M['PP']={c:[round(x,2) if isinstance(x,float) else x for x in col(c)] for c in cols};M['LB']=d['LB'];M['lab13']=d['KM']['A3']['lab']
 import re
 for k in list(J):

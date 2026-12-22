@@ -16,7 +16,7 @@ All in `config.py`:
 Run `python3 03_amos.py` and read the printed fit (CFI, RMSEA). Then run `05_build.py`. The fit table and path table update. The **chapter-12 picture does not** when you add or remove latents; edit `ch12` in `templates/teach_template.html`. Do not hide a bad fit: CFI under .90 or RMSEA over .08 should be said on the slide.
 
 ## Change the K-means pair or k
-`KMEANS_VARS = ['Drawing','Immersive']` (any two of the five) and `KMEANS_K` in `config.py`. `04_kmeans.py` also stores a silhouette score for every pair and k in `KM.pairsil` (best first) to help choose. Cluster names are made from the pair (`Low on both`, `<A> fans`, `<B> fans`, `Fans of both` for k = 4). The ANOVA by cluster is rebuilt automatically, and variables used to cluster are marked "used to cluster" because their p is significant by construction.
+`KMEANS_VARS = ['Drawing','Exploratory']` (any two of the five) and `KMEANS_K` in `config.py`. `04_kmeans.py` also stores a silhouette score for every pair and k in `KM.pairsil` (best first) to help choose. Cluster names are made from the pair (`Low on both`, `<A> fans`, `<B> fans`, `Fans of both` for k = 4). The ANOVA by cluster is rebuilt automatically, and variables used to cluster are marked "used to cluster" because their p is significant by construction.
 
 ## Change which result the present page highlights
 `HIGHLIGHT` in `config.py` (see the comments there). Then edit the sentences in `journey_data.py` if the wording no longer fits.

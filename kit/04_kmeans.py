@@ -49,17 +49,26 @@ KM['tastes']=TASTES;KM['sd']=[float(T[t].std(ddof=1)) for t in TASTES];KM['mu']=
 # final-project run
 Zp=Z[PAIR];nm_generic=lambda z:' · '.join(f"{'high' if v>.35 else 'low' if v<-.35 else 'mid'} {n}" for n,v in zip(PAIR,z))
 for k in (2,3,4):
-    lab0,ctr,its,chg=quick(Zp.values,k);order=np.argsort(ctr.sum(1));mp={int(o):n for n,o in enumerate(order)};lb=np.array([mp[l] for l in lab0])
+    lab0,ctr,its,chg=quick(Zp.values,k);order=np.arange(k);lb=lab0.copy()      # keep SPSS's own cluster numbers
     cl=[];gen=[]
     for c in range(k):
         s=lb==c;mean=[float(T[s][t].mean()) for t in TASTES];z=[float(Zp[p][s].mean()) for p in PAIR]
         cl.append(dict(n=int(s.sum()),mean=mean,dev=[mean[j]-float(T[TASTES[j]].mean()) for j in range(5)],vis=float(vis[s].mean()*100),z=z));gen.append(nm_generic(z))
-    # readable names, ordered low -> high on the summed centre
+    # readable names from the centres (z > .35 = high, < -.35 = low)
     names=gen
-    if k==2: names=['Low on both','High on both']
-    if k==4:   # middle two clusters are named after the variable they are higher on
-        names=['Low on both']+[(PAIR[int(np.argmax([cl[c]['z'][0]-cl[c]['z'][1],cl[c]['z'][1]-cl[c]['z'][0]]))]+' fans') for c in (1,2)]+['Fans of both']
-    KM[f'C{k}']=dict(spssno=[int(o)+1 for o in order],iters=its,cl=cl,ps=chi_ps(lb),sil=float(silhouette_score(Zp.values,lb)),lab=[int(x) for x in lb],nm=gen,names=names,an=anova(lb,PAIR))
+    if k==2: names=['High on both' if sum(c['z'])>0 else 'Low on both' for c in cl]
+    if k==4:
+        def nm4(z):
+            if min(z)>.35: return 'Fans of both'
+            if max(z)<-.35: return 'Low on both'
+            if max(z)>.35: return PAIR[int(np.argmax(z))]+' fans'
+            return 'Middle, less '+PAIR[int(np.argmin(z))].lower()
+        names=[nm4(c['z']) for c in cl]
+    Xz=Zp.values;sq=[]
+    for q,pn in enumerate(PAIR):      # the ANOVA table that K-Means Cluster prints
+        gm=Xz[:,q].mean();msb=sum((lb==c).sum()*(Xz[lb==c,q].mean()-gm)**2 for c in range(k))/(k-1);mse=sum(((Xz[lb==c,q]-Xz[lb==c,q].mean())**2).sum() for c in range(k))/(len(Xz)-k)
+        F=msb/mse;sq.append([pn,float(msb),k-1,float(mse),len(Xz)-k,float(F),float(stats.f.sf(F,k-1,len(Xz)-k))])
+    KM[f'C{k}']=dict(spssno=[int(o)+1 for o in order],iters=its,sq=sq,cl=cl,ps=chi_ps(lb),sil=float(silhouette_score(Zp.values,lb)),lab=[int(x) for x in lb],nm=gen,names=names,an=anova(lb,PAIR))
     print('C',k,[c['n'] for c in cl],round(KM[f'C{k}']['sil'],3),names)
 KM['pair']=PAIR
 # silhouette of every pair x k (helps choose the pair)

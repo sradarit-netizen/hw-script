@@ -52,8 +52,8 @@ the questionnaire .sav the user uploaded (no password needed)
 
 ## Honest limits (tell the user if they matter)
 - **Pages must match SPSS.** EFA = Principal Axis Factoring + Varimax with Kaiser normalization. Never switch it to PCA, and never use Varimax without Kaiser normalization.
-- CFA/SEM are computed in Python with the AMOS formulas, **not by AMOS**. The TA asked for AMOS. Bootstrap limits move a little per run. Replace them with the AMOS output before submitting, or say they were reproduced in Python.
-- K-means follows the SPSS procedure (starting cases, 10 iterations). It depends on row order: keep the data in the same order as the .sav. Compare once with the SPSS output.
+- CFA (11) was run in real AMOS on 22 Dec 2026 and matches the page exactly (chi-square 288.875, df 109, SRMR .0656, all 17 loadings). The one-factor comparison and the SEM (12) are computed in Python with the AMOS formulas, not by AMOS.
+- K-means follows the SPSS procedure (starting cases, 10 iterations). It depends on row order: keep the data in the same order as the .sav. Checked against the team's SPSS output: Drawing + Exploratory, k = 4 gives 65 / 30 / 72 / 38.
 - The chapter-12 diagram (`ch12` in `templates/teach_template.html`, and the `12` method page in `journey_template.html`) is drawn for the default 3-latent model (Drawing, Immersive, Exploratory + Visited). Changing `SEM_GROUPS` or `SEM_PATHS` recomputes the numbers and the fit table, but the picture needs a hand edit.
 - The present page (`journey_template.html`) names its highlighted variables in several places (arrays `T`, `PRIM`, `BA`, `MT`, `PATH`, `OUT`). `config.HIGHLIGHT` changes the numbers and slide sentences, but if you change a highlighted variable, also search the template for the old name and update the labels. The comprehensive page has no such limit: it lets you pick any pair.
 - Numbering follows the class guide (01 = crosstab, 02 = describe, 03 = t-test). Soraya's hand sketch numbers some tools differently (1 = median, 2 = t-test, 3 = ANOVA). Keep the guide's numbers.
