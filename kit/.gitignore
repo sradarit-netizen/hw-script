@@ -5,3 +5,4 @@ out/*
 !out/.gitkeep
 __pycache__/
 *.sav
+.staticrypt.json
