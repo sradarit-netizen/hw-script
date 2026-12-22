@@ -32,10 +32,10 @@ LABELS = {'Q1_Visited':{'1':'Yes','0':'No'},'Gender':{'1':'Male','2':'Female'},
  'Rank_Topics':{'1':'1 Most important','2':'2','3':'3','4':'4 Least important'}}
 
 # --- 4. final-project choices -------------------------------------------
-# Amos / SEM: which latent groups, which paths. Edit the semopy model string below.
+# Amos / SEM: which latent groups, which paths. 
 SEM_GROUPS = ['Drawing','Immersive','Exploratory']             # latents in the SEM
 SEM_PATHS  = [('Q1_Visited','Drawing'),('Q1_Visited','Immersive'),('Drawing','Exploratory'),('Immersive','Exploratory')]  # (from, to); a non-latent name (Q1_Visited) is an observed predictor
-SEM_BOOT = 300                                                 # bootstrap draws for indirect effects
+SEM_BOOT = 2000                                                # bootstrap draws, bias-corrected interval (Amos setting)
 KMEANS_VARS = ['Drawing','Immersive']                          # TA rule: 2 of the 5 groups
 KMEANS_K = 4                                                   # the k shown first on the page
 CROSSTAB_DEFAULT = ('Gender','Field_group')                    # pair highlighted on the journey page

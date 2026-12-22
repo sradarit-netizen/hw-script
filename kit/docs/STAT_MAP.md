@@ -11,7 +11,7 @@
 | 07 | Which scores explain one score? | Multiple regression, VIF | Analyze > Regression > Linear | 01_advanced.py (MR) |
 | 08 | Can a category be a predictor? | Dummy-variable regression | Transform > Create Dummy Variables, then Regression | 01_advanced.py (DM) |
 | 09 | Is the relation a line or a curve? | Curve estimation | Analyze > Regression > Curve Estimation | 01_advanced.py (CV) |
-| 10 | Which items belong together? | EFA: PCA + Varimax, KMO, Bartlett | Analyze > Dimension Reduction > Factor | 02_efa.py |
+| 10 | Which items belong together? | EFA: Principal Axis Factoring + Varimax (Kaiser normalization), KMO, Bartlett | Analyze > Dimension Reduction > Factor | 02_efa.py |
 | 11 | Do the five groups hold up? | CFA (CFI, RMSEA, SRMR), AVE, CR | AMOS | 03_amos.py (CFA) |
 | 12 | Which group pushes which? | SEM paths, indirect effects, bootstrap | AMOS | 03_amos.py (SEM) |
 | 13 | Are there types of people? | K-means, then ANOVA by cluster | Analyze > Classify > K-Means Cluster; Compare Means > One-Way ANOVA | 04_kmeans.py |

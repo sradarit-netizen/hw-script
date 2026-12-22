@@ -68,8 +68,8 @@ for x in ['Q18_sec']+SC6:
     res={}
     for nm,fe in [('linear',lambda X:np.c_[X]),('quadratic',lambda X:np.c_[X,X**2]),('cubic',lambda X:np.c_[X,X**2,X**3]),('log',lambda X:np.c_[np.log(X)])]:
       if nm=='log':
-        if (X<=0).any(): dd=d[d[x]>0];Xx=dd[x].values.astype(float);Yy=dd[y].values
-        else: Xx,Yy=X,Y
+        if (X<=0).any(): continue      # SPSS does not compute the logarithmic model when X has a 0
+        Xx,Yy=X,Y
       else: Xx,Yy=X,Y
       ff=sm.OLS(Yy,sm.add_constant(fe(Xx))).fit()
       res[nm]=dict(r2=float(ff.rsquared),F=float(ff.fvalue),p=float(ff.f_pvalue),co=[float(c) for c in ff.params],n=int(len(Yy)))

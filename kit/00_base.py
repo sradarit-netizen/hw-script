@@ -8,13 +8,13 @@ import statsmodels.api as sm,statsmodels.formula.api as smf
 from statsmodels.stats.multicomp import pairwise_tukeyhsd
 YS=Ys
 COLS=XA+YS
-r2=lambda x:round(float(x),2)
+r2=lambda x:round(float(x),6)   # keep precision; the pages round when they display
 def tt(x,y):
     s=df[[x,y]].dropna();lv=sorted(s[x].unique());a=s[s[x]==lv[0]][y];b=s[s[x]==lv[1]][y]
     lev=stats.levene(a,b,center='mean');t,p=stats.ttest_ind(a,b);tw,pw=stats.ttest_ind(a,b,equal_var=False)
     va,vb=a.var(ddof=1)/len(a),b.var(ddof=1)/len(b);dfw=(va+vb)**2/(va**2/(len(a)-1)+vb**2/(len(b)-1))
     sp=np.sqrt(((len(a)-1)*a.var(ddof=1)+(len(b)-1)*b.var(ddof=1))/(len(a)+len(b)-2))
-    return dict(lv=[int(v) for v in lv],m=[r2(a.mean()),r2(b.mean())],sd=[r2(a.std(ddof=1)),r2(b.std(ddof=1))],n=[len(a),len(b)],levF=r2(lev.statistic),levp=float(lev.pvalue),t=r2(t),df=len(a)+len(b)-2,p=float(p),tw=r2(tw),dfw=round(float(dfw),1),pw=float(pw),d=r2((b.mean()-a.mean())/sp))
+    return dict(lv=[int(v) for v in lv],m=[r2(a.mean()),r2(b.mean())],sd=[r2(a.std(ddof=1)),r2(b.std(ddof=1))],n=[len(a),len(b)],levF=r2(lev.statistic),levp=float(lev.pvalue),t=r2(t),df=len(a)+len(b)-2,p=float(p),tw=r2(tw),dfw=round(float(dfw),3),pw=float(pw),d=r2((b.mean()-a.mean())/sp))
 T={f'{x}|{y}':tt(x,y) for x in X2 for y in YS}
 def aov(x,y):
     s=df[[x,y]].dropna();lv=sorted(s[x].unique());g=[s[s[x]==l][y] for l in lv]
@@ -57,7 +57,7 @@ ap=df['Appeal'];q=df[TIME].dropna()
 t1,p1=stats.ttest_1samp(ap,3);tp,pp=stats.ttest_rel(df['E09'],df['E12'])
 base=dict(X2=X2,X3=X3,XA=XA,Ys=YS,LB=LABELS,cols=COLS,P=[[float(v) if pd.notna(v) else None for v in r] for r in df[COLS].values.tolist()],T=T,A=A,TW=TW,
  appeal=dict(m=r2(ap.mean()),sd=r2(ap.std(ddof=1)),med=r2(ap.median()),skew=r2(stats.skew(ap,bias=False)),min=r2(ap.min()),max=r2(ap.max())),
- q18=dict(m=round(float(q.mean()),1),sd=round(float(q.std(ddof=1)),1),med=float(q.median()),skew=r2(stats.skew(q,bias=False)),n=len(q),max=float(q.max())),
+ q18=dict(m=round(float(q.mean()),3),sd=round(float(q.std(ddof=1)),3),med=float(q.median()),skew=r2(stats.skew(q,bias=False)),n=len(q),max=float(q.max())),
  paired=dict(m1=r2(df['E09'].mean()),m2=r2(df['E12'].mean()),t=r2(tp),df=len(df)-1,p=float(pp)),onesample=dict(m=r2(ap.mean()),t=r2(t1),df=len(df)-1,p=float(p1)),
  EX=EX,CORR=CORR,CNT={x:{str(int(k)):int(v) for k,v in df[x].value_counts().sort_index().items()} for x in XA},GRP={'Appeal':APPEAL,**GROUPS})
 json.dump(base,open(f'{OUT}/base.json','w'),separators=(',',':'),allow_nan=False)

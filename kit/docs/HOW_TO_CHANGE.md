@@ -11,7 +11,7 @@ All in `config.py`:
 - `GROUPS`: which exhibit items form each latent factor. The CFA (chapter 11) uses every group.
 - `SEM_GROUPS`: which groups are latent variables in the SEM (chapter 12).
 - `SEM_PATHS`: arrows as `(from, to)`. A name that is not a group (like `Q1_Visited`) is an observed predictor.
-- `SEM_BOOT`: bootstrap draws for the indirect effects (300 is about 1 minute; use 20 to test).
+- `SEM_BOOT`: bootstrap draws for the indirect effects (2000 is about 2 minutes; use 20 to test).
 
 Run `python3 03_amos.py` and read the printed fit (CFI, RMSEA). Then run `05_build.py`. The fit table and path table update. The **chapter-12 picture does not** when you add or remove latents; edit `ch12` in `templates/teach_template.html`. Do not hide a bad fit: CFI under .90 or RMSEA over .08 should be said on the slide.
 

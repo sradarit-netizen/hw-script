@@ -2,8 +2,7 @@ pandas
 numpy
 scipy
 statsmodels
-scikit-learn
-semopy
 factor_analyzer
 pyreadstat
 playwright
+scikit-learn

@@ -1,4 +1,5 @@
 """Builds J (sentences on the slides) and M (chart data) for journey.html. Which variables are highlighted comes from config.HIGHLIGHT."""
+from scipy.stats import t as _t
 H=HIGHLIGHT
 LBd=d['LB']
 f2=lambda x:f"{x:.2f}"
@@ -32,7 +33,7 @@ J=dict(
  s07=f"The other four tastes together explain {mr['r2']*100:.0f}% of {mry} (R² = {mr['r2']:.2f}).",
  s08=f"Compared with {LV(dx,dref)}, {LV(dx,dl)} score {gr['B']:+.2f} on {N(dy)} ({pp(gr['p'])}), other predictors held fixed.",
  s09=f"{N(cvx)} vs {N(cvy)}: R² = {cv['linear']['r2']:.2f} as a line, {bestcv:.2f} at best. The curve does not bend in a useful way.",
- s10=f"The 17 exhibit ratings fall into five taste groups that explain {d['EFA']['cum']:.0f}% of the variance (KMO = {d['EFA']['kmo']:.2f}).",
+ s10=f"The 17 exhibit ratings fall into five taste groups; five eigenvalues above 1 carry {d['EFA']['cum']:.0f}% of the variance (KMO = {d['EFA']['kmo']:.2f}).",
  s11=f"The five-group model fits moderately (CFI = {cf['cfi']:.2f}, RMSEA = {cf['rmsea']:.2f}), far better than one general factor (CFI = {cfo['cfi']:.2f}).",
  s12=' and '.join(f"{N(p[0])} → {N(p[1])} (β = {p[2]:.2f}, {pp(p[3])})" for p in [q for q in d['SEM']['paths'] if q[0] not in _G][:2]),
  s13=f"Clustering on {' and '.join(d['KM']['pair'])} gives {len(sizes)} types ({' · '.join(map(str,sizes))} people). They also differ on {oth['y']}, which was not used to cluster: {oth['m'][0]:.2f} → {oth['m'][-1]:.2f} (F({oth['df1']}, {oth['df2']}) = {oth['F']:.1f}, {pp(oth['p'])}).",
@@ -52,14 +53,14 @@ c01=G;fl=d['LB'][cy]
 M=dict(
  c01=dict(chi=c01['chi'],df=c01['df'],p=c01['p'],V=c01['V'],f=[dict(name=fl[str(j+1)],n=[c01['n'][0][j],c01['n'][1][j]]) for j in range(len(cl))]),
  ap=dict(m=d['appeal']['m'],sd=d['appeal']['sd'],med=d['appeal']['med'],min=d['appeal']['min'],max=d['appeal']['max'],skew=d['appeal']['skew']),hist=hist,
- t=dict(m=t['m'],sd=t['sd'],n=t['n'],t=t['t'],df=t['df'],p=t['p'],d=t['d'],levF=t['levF'],levp=t['levp'],tw=t['tw'],dfw=t['dfw'],pw=t['pw']),
+ t=dict(m=t['m'],sd=t['sd'],n=t['n'],t=t['t'],df=t['df'],p=t['p'],d=t['d'],levF=t['levF'],levp=t['levp'],tw=t['tw'],dfw=t['dfw'],pw=t['pw'],tc=float(_t.ppf(.975,t['df'])),tcw=float(_t.ppf(.975,t['dfw']))),
  a=dict(g=a['g'],F=a['F'],df1=a['df1'],df2=a['df2'],p=a['p'],eta=a['eta'],lb=[LBd[ax][str(int(g[0]))] for g in a['g']]),
  w=dict(rows=w['rows'],dfr=w['dfr'],Fm=w['F'],dfm=w['dfm'],pm=w['p'],r2=w['r2'],c={g:[cells[(0,g)],cells[(1,g)]] for g in (1,2)},F=w['rows'][2][0],df1=w['rows'][2][1],df2=w['dfr'],p=w['rows'][2][2]),
  r6=dict(r=r[0],p=r[1],a=float(b1[1]),b=float(b1[0])),pts6=[[x,y] for x,y in zip(dr,ex)],
  mr=dict(rows=mr['rows'],r2=mr['r2'],adj=mr['adj'],n=mr['n'],const=mr['const'],F=mr['F'],df1=mr['df1'],df2=mr['df2'],pF=mr['pF']),
  dm=dict(const=dm['const'],rows=dm['rows'],vis=dm['vis'],r2=dm['r2'],F=dm['F'],df1=dm['df1'],df2=dm['df2'],pF=dm['pF'],refn=dm['refn']),
  cv={k:dict(r2=v['r2'],co=v['co'],F=v['F'],p=v['p'],n=v['n']) for k,v in cv.items()},pts9=[[x,y] for x,y in zip(col('Q18_sec'),ap)],
- efa=dict(ev=d['EFA']['ev'],kmo=d['EFA']['kmo'],bart=d['EFA']['bart'],df=d['EFA']['bartdf'],bp=d['EFA']['bartp'],cum=d['EFA']['cum']),
+ efa=dict(ev=d['EFA']['ev'],kmo=d['EFA']['kmo'],bart=d['EFA']['bart'],df=d['EFA']['bartdf'],bp=d['EFA']['bartp'],cum=d['EFA']['cum'],cumx=d['EFA']['cumx'],L=d['EFA']['L'],fno=d['EFA']['fno'],names=d['EFA']['names'],items=d['EFA']['items']),
  cf=dict(tli=cf['tli'],chi=cf['chi2'],df=cf['df'],cfi=cf['cfi'],rmsea=cf['rmsea'],srmr=cf['srmr']),cf1=dict(chi=cfo['chi2'],df=cfo['df'],tli=cfo['tli'],cfi=cfo['cfi'],rmsea=cfo['rmsea'],srmr=cfo['srmr']),
  se=dict(cfi=d['SEM']['fit']['cfi'],rmsea=d['SEM']['fit']['rmsea'],p=[[p[2],p[3]] for p in d['SEM']['paths']]),
  knames=km['names'],km=[dict(n=c['n'],mean=c['mean'],vis=c['vis'],z=c['z']) for c in km['cl']],tastes=d['KM']['tastes'],km2=dict(p=km['ps']['Q1_Visited']['p']),kan=km['an'],kpair=d['KM']['pair'])

@@ -16,4 +16,4 @@ Where each one lives in this kit
 | 4 | Interpretation | blue sentence on every present-mode page; "slide sentence" card in comprehensive mode | journey_data.py | `HIGHLIGHT`, and the wording in journey_data.py |
 | 5 | Slides + script | not needed: the team presents with the interactive pages instead (decision by Soraya) | | |
 
-Numbers in the pages are computed in Python (semopy for CFA/SEM, scikit-learn for K-means). The TA asked for AMOS: **replace the CFA/SEM numbers with your own AMOS output before submitting**, or say clearly that they were reproduced in Python.
+Numbers in the pages are computed in Python with the SPSS and AMOS default procedures. The TA asked for AMOS: **replace the CFA/SEM numbers with your own AMOS output before submitting**, or say clearly that they were reproduced in Python.

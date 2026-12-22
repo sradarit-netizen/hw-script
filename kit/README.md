@@ -3,7 +3,7 @@
 ```
 pip install -r requirements.txt
 openssl enc -d -aes-256-cbc -pbkdf2 -in data/teamlab_answers.csv.enc -out data/teamlab_answers.csv   # ask Soraya for the password
-bash run_all.sh        # ~1.5 min  ->  out/teach.html and out/journey.html
+bash run_all.sh        # ~3 min  ->  out/teach.html and out/journey.html
 python3 check.py       # opens both headless, expect "errors: none" twice  (playwright install chromium, once)
 bash encrypt.sh "<password>"   # -> out/locked/  (needs Node; this is what goes on the public repo)
 ```
@@ -22,4 +22,4 @@ Open `out/teach.html` or `out/journey.html` directly in a browser to preview (th
 | `encrypt.sh` | staticrypt lock before pushing. |
 | `docs/` | Data dictionary, chapter map, TA requirements, recipes for common changes. |
 
-Python 3.13 was used. Results from the scripts were checked against SPSS-style logic (Levene, Welch, Tukey, Scheffe) but not against SPSS output. CFA/SEM come from `semopy`, not AMOS.
+Python 3.13 was used. Results from the scripts follow SPSS defaults. The unrotated Factor Matrix was checked against our real SPSS output and matches. CFA/SEM use the AMOS formulas (ML, chi-square = (N-1)F), and K-means uses SPSS's own way of picking starting cases; check both once against your own AMOS / SPSS run.

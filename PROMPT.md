@@ -18,5 +18,5 @@ Work like this:
 3. Run `bash kit/run_all.sh` and `python3 kit/check.py`. Print the key numbers you changed.
 4. Open the pages in Playwright, screenshot the chapters you touched and fix overlaps or clipped text. Look at the screenshots.
 5. Keep every rule in `CLAUDE.md`: black and white, never swap fonts, no names, emails or IDs anywhere, every number computed from the data, never touch `index.html`.
-6. Tell me plainly what the AMOS numbers are (Python `semopy`, not AMOS) and anything that still needs a hand edit (for example the chapter-12 diagram).
+6. Tell me plainly what the AMOS numbers are (Python with the AMOS formulas, not AMOS itself) and anything that still needs a hand edit (for example the chapter-12 diagram).
 7. When it is done, lock with `kit/encrypt.sh`, but wait for me to give you the password. Do not push the unlocked pages, the decrypted CSV, or any file with per-person rows.
