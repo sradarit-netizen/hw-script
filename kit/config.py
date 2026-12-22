@@ -38,11 +38,11 @@ SEM_PATHS  = [('Q1_Visited','Drawing'),('Q1_Visited','Immersive'),('Drawing','Ex
 SEM_BOOT = 2000                                                # bootstrap draws, bias-corrected interval (Amos setting)
 KMEANS_VARS = ['Drawing','Immersive']                          # TA rule: 2 of the 5 groups
 KMEANS_K = 4                                                   # the k shown first on the page
-CROSSTAB_DEFAULT = ('Gender','Field_group')                    # pair highlighted on the journey page
+CROSSTAB_DEFAULT = ('Q1_Visited','ExhibitsYear')                    # pair highlighted on the journey page
 
 # --- 5. which variables the PRESENT page (journey.html) highlights --------
 HIGHLIGHT = dict(
-  crosstab=('Gender','Field_group'),         # (row var with 2 levels, column var)                     -> 01
+  crosstab=('Q1_Visited','ExhibitsYear'),   # (row var with 2 levels, column var)                     -> 01
   ttest=('Q1_Visited','Appeal'),             # (2-group X, Y)                                          -> 03
   anova=('Education','Exploratory'),         # (3+ group X, Y)                                         -> 04
   twoway=('Q1_Visited','Gender','Drawing'),  # (X1, X2, Y), both X with 2 levels                       -> 05
@@ -54,6 +54,6 @@ HIGHLIGHT = dict(
 )
 
 # short names for slide sentences (anything not listed falls back to the variable name / LABELS)
-NICE  = {'Q1_Visited':'Visited','Field_group':'Field','Q18_sec':'Time on form (s)'}
-SHORT = {'Education':{'1':'senior high','2':'undergraduate','3':'graduate'},
+NICE  = {'Q1_Visited':'Visited','ExhibitsYear':'Exhibitions per year','Field_group':'Field','Q18_sec':'Time on form (s)'}
+SHORT = {'ExhibitsYear':{'1':'1 a year','2':'2 a year','3':'3 a year','4':'4 a year','5':'5 or more a year'},'Education':{'1':'senior high','2':'undergraduate','3':'graduate'},
          'Gender':{'1':'men','2':'women'},'Q1_Visited':{'1':'people who visited before','0':'people who had not'}}

@@ -13,6 +13,7 @@ cx,cy=H['crosstab'];G=d['CT'][f'{cx}|{cy}'];rows=G['n'];cl=[sum(r[j] for r in ro
 rp=[[r[j]/sum(r) for j in range(len(r))] for r in rows]
 j0=max(range(len(cl)),key=lambda j:abs(rp[0][j]-rp[1][j]));hi,lo=(0,1) if rp[0][j0]>rp[1][j0] else (1,0)
 N=lambda v:NICE.get(v,v)
+cp=[rows[1][j]/cl[j] for j in range(len(cl))];jlo=min(range(len(cl)),key=lambda j:cp[j]);jhi=max(range(len(cl)),key=lambda j:cp[j])
 LV=lambda v,x:SHORT.get(v,{}).get(str(int(x)),LBd[v][str(int(x))])
 T5=['Drawing','Exploratory','Abstract','Immersive','Biological']
 best=max(((d['R'][f'{x}|{y}'][0],x,y) for i,x in enumerate(T5) for y in T5[i+1:]))
@@ -25,7 +26,7 @@ km=d['KM'][f'C{KMEANS_K}']; sizes=[c['n'] for c in km['cl']]; vis=[round(c['vis'
 oth=max([a for a in km['an'] if not a['used'] and a['y']!='Appeal'],key=lambda a:a['F'])
 J=dict(
  n=205, visited=62,
- s01=f"{N(cx)} and {N(cy)} are linked (V = {G['V']:.2f}, {pp(G['p'])}): {LV(cy,G['c'][j0])} is {rp[hi][j0]*100:.0f}% of {LV(cx,G['r'][hi])} but {rp[lo][j0]*100:.0f}% of {LV(cx,G['r'][lo])}.",
+ s01=f"{N(cy)} and {N(cx)} are {'linked' if G['p']<.05 else 'not clearly linked'} (V = {G['V']:.2f}, {pp(G['p'])}): {LV(cx,G['r'][1])} are {cp[jlo]*100:.0f}% of those who see {LV(cy,G['c'][jlo])} but {cp[jhi]*100:.0f}% of those who see {LV(cy,G['c'][jhi])}.",
  s02=f"The typical visitor rates the exhibits {f2(d['appeal']['m'])} out of 5 (SD {f2(d['appeal']['sd'])}); time spent is very skewed, median {d['q18']['med']:.0f} s.",
  s03=f"{N(ty)} is {'higher' if t['m'][1]>t['m'][0] else 'lower'} for {LV(tx,t['lv'][1])} than {LV(tx,t['lv'][0])}: {f2(t['m'][1])} vs {f2(t['m'][0])}, {pp(t['p'])}.",
  s04=f"{N(ay)} by {N(ax)}: "+', '.join(f"{LV(ax,g[0])} {f2(g[1])}" for g in a['g'])+f" ({pp(a['p'])}).",
@@ -51,8 +52,12 @@ dr=col(sx);ex=col(sy)
 r=d['R'][f'{sx}|{sy}'];sr=d['SR'].get(f'{sx}|{sy}')
 b1=np.polyfit(dr,ex,1)
 c01=G;fl=d['LB'][cy]
+from scipy.stats import chi2_contingency as _cc, chi2 as _c2
+_lr,_lrp,_,_=_cc(np.array(rows),correction=False,lambda_='log-likelihood')
+_x=np.array(col(cx),float);_y=np.array(col(cy),float);_r=np.corrcoef(_x,_y)[0,1];_lbl=(len(_x)-1)*_r*_r;_lblp=float(_c2.sf(_lbl,1))
+_e=np.outer([sum(r) for r in rows],cl)/sum(cl)
 M=dict(
- c01=dict(chi=c01['chi'],df=c01['df'],p=c01['p'],V=c01['V'],f=[dict(name=fl[str(j+1)],n=[c01['n'][0][j],c01['n'][1][j]]) for j in range(len(cl))]),
+ c01=dict(chi=c01['chi'],df=c01['df'],p=c01['p'],V=c01['V'],phi=float(np.sqrt(c01['chi']/sum(cl))),lr=float(_lr),lrp=float(_lrp),lbl=float(_lbl),lblp=_lblp,low=int((_e<5).sum()),cells=int(_e.size),minexp=float(_e.min()),rl=[d['LB'][cx][str(int(x))] for x in c01['r']],f=[dict(name=fl[str(j+1)],n=[c01['n'][0][j],c01['n'][1][j]]) for j in range(len(cl))]),
  ap=dict(m=d['appeal']['m'],sd=d['appeal']['sd'],med=d['appeal']['med'],min=d['appeal']['min'],max=d['appeal']['max'],skew=d['appeal']['skew']),hist=hist,
  t=dict(m=t['m'],sd=t['sd'],n=t['n'],t=t['t'],df=t['df'],p=t['p'],d=t['d'],levF=t['levF'],levp=t['levp'],tw=t['tw'],dfw=t['dfw'],pw=t['pw'],tc=float(_t.ppf(.975,t['df'])),tcw=float(_t.ppf(.975,t['dfw']))),
  a=dict(g=a['g'],F=a['F'],df1=a['df1'],df2=a['df2'],p=a['p'],eta=a['eta'],lb=[LBd[ax][str(int(g[0]))] for g in a['g']]),

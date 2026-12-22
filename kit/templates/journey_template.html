@@ -170,7 +170,7 @@ const $=(i)=>document.getElementById(i);
 const X=(a,sep)=>a.map(([n,s],i)=>`${i?'<span class="arr">'+(sep||'·')+'</span>':''}<span class="v">${n}<small>${s}</small></span>`).join('');
 const XY=(x,y)=>`<div class="xy">${X(x,'×')}<span class="arr">→</span>${X(y)}</div>`;
 const T=[
-['01','Crosstab','χ² test',['Category × category','compare counts'],[['Gender','nominal'],['Field','nominal']],null,'01'],
+['01','Crosstab','χ² test',['Category × category','compare counts'],[['Exhibits per year','ordinal'],['Visited','nominal']],null,'01'],
 ['02','Describe','mean · SD',['One score','what is normal'],[['Appeal','scale']],null,'02'],
 ['03','t-test','2 groups → score',['2 groups','compare two means'],[['Visited','nominal · 2']],[['Appeal','scale']],'03'],
 ['04','One-way ANOVA','3+ groups → score',['3+ groups','compare many means'],[['Education','ordinal · 3']],[['Exploratory','scale']],'04'],
@@ -201,7 +201,7 @@ const NS='http://www.w3.org/2000/svg',K='#141414',PK='#FF2E93',BL='#1F3BFF';
 const PP=M.PP,LBL=M.LB,N=205;
 const VARS=[
  {k:'Q1_Visited',l:'Visited before',t:'nominal',tools:['03','05','08','12','13','01']},
- {k:'Gender',l:'Gender',t:'nominal',tools:['01','05']},
+ {k:'Gender',l:'Gender',t:'nominal',tools:['05','01']},
  {k:'Field_group',l:'Field of study',t:'nominal',tools:['01']},
  {k:'Education',l:'Education',t:'ordinal',tools:['04','08','01']},
  {k:'GroupSize',l:'Group size',t:'ordinal',tools:['01']},
@@ -264,7 +264,7 @@ function pickVar(k,fromTool){curV=k;if(!fromTool){document.querySelectorAll('#ty
  $('types').querySelectorAll('.v').forEach(e=>e.onclick=ev=>{if(e.dataset.k==='E01'){pickVar($('exsel').value)}else pickVar(e.dataset.k)});
  $('exsel').onchange=()=>pickVar($('exsel').value);$('mkv').onchange=setFill;
  
-const PRIM={'01':'Gender','02':'Appeal','03':'Q1_Visited','04':'Education','05':'Q1_Visited','06':'Drawing','07':'Exploratory','08':'Education','09':'Q18_sec','10':'E01','11':'E01','12':'Q1_Visited','13':'Drawing'};
+const PRIM={'01':'ExhibitsYear','02':'Appeal','03':'Q1_Visited','04':'Education','05':'Q1_Visited','06':'Drawing','07':'Exploratory','08':'Education','09':'Q18_sec','10':'E01','11':'E01','12':'Q1_Visited','13':'Drawing'};
 const FAMS=[['Compare groups',0,5],['Relate numbers',5,9],['Find structure',9,13]];
 
 (()=>{$('tg').innerHTML=FAMS.map(f=>`<div class="fm">${f[0]} · ${T[f[1]][0]}–${T[f[2]-1][0]}</div><div class="rw" style="grid-template-columns:repeat(${f[2]-f[1]>4?5:4},1fr)">${T.slice(f[1],f[2]).map(r=>`<div class="tc" data-id="${r[0]}"><b>${r[0]}</b><span>${r[1].replace(' regression',' reg.').replace(' ANOVA','').replace('Curve estimation','Curve').replace('Multiple','Multi')}</span></div>`).join('')}</div>`).join('');
@@ -294,11 +294,11 @@ function scatterLine(s,pts,L,T,R,B,xs,ys,col){pts.forEach(p=>e(s,'circle',{cx:xs
 function jit(i){return ((i*37)%11-5)/55}
 
 const MT={
-'01':{n:'Crosstab',q:'Are two categories linked?',st:['Gender (2 groups) × Field (5 groups), all 205 people.','Count people in every cell, then compare with the counts we would expect if the two were unrelated (χ²).',()=>`χ²(${M.c01.df}) = ${fx(M.c01.chi)}, ${pv(M.c01.p)}, Cramér’s V = ${fx(M.c01.V)}`],
- res:()=>J.s01,chart:(s)=>{const W=980,H=380,L=190,R=950,T=40,B=330,xs=sc(0,100,L,R);const cl=['Male','Female'],rows=M.c01.f;
+'01':{n:'Crosstab',q:'Are two categories linked?',st:['Exhibitions visited this year (5 groups) × Visited teamLab before (2 groups), all 205 people.','Count people in every cell, then compare with the counts we would expect if the two were unrelated (χ²).',()=>`χ²(${M.c01.df}) = ${fx(M.c01.chi)}, ${pv(M.c01.p)}, Cramér’s V = ${fx(M.c01.V)}`],
+ res:()=>J.s01,chart:(s)=>{const W=980,H=380,L=190,R=950,T=40,B=330,xs=sc(0,100,L,R);const rows=M.c01.f.map(f=>({name:f.name,n:[f.n[1],f.n[0]]}));
   rows.forEach((f,i)=>{const y=T+i*58,tot=f.n[0]+f.n[1];let x=0;tx(s,L-12,y+27,f.name,{'text-anchor':'end'});tx(s,L-12,y+44,'n = '+tot,{'text-anchor':'end',fill:'#555',size:11});
    f.n.forEach((v,j)=>{const w=v/tot*100;e(s,'rect',{x:xs(x),y,width:xs(x+w)-xs(x),height:38,fill:j?'#fff':K,stroke:K,'stroke-width':2});tx(s,xs(x+w/2),y+24,Math.round(w)+'%',{'text-anchor':'middle',fill:j?K:'#fff'});x+=w})});
-  e(s,'rect',{x:L,y:T+rows.length*58+8,width:18,height:18,fill:K});tx(s,L+26,T+rows.length*58+22,'Male');e(s,'rect',{x:L+90,y:T+rows.length*58+8,width:18,height:18,fill:'#fff',stroke:K,'stroke-width':2});tx(s,L+116,T+rows.length*58+22,'Female');return [W,H]},dim:[980,420]},
+  e(s,'rect',{x:L,y:T+rows.length*58+8,width:18,height:18,fill:K});tx(s,L+26,T+rows.length*58+22,'Visited before');e(s,'rect',{x:L+160,y:T+rows.length*58+8,width:18,height:18,fill:'#fff',stroke:K,'stroke-width':2});tx(s,L+186,T+rows.length*58+22,'Not yet');return [W,H]},dim:[980,420]},
 '02':{n:'Describe',q:'What does a normal answer look like?',st:['The 17 exhibit ratings, averaged into one Appeal score per person.','Draw how many people fall at each score, then take the mean and SD.',()=>`M = ${fx(M.ap.m)}, SD = ${fx(M.ap.sd)}, median ${fx(M.ap.med)}`],
  res:()=>J.s02,chart:(s)=>{const L=70,R=950,T=30,B=320,xs=sc(1,5,L,R),h=M.hist,mx=Math.max(...h),ys=sc(0,mx,B,T);axes(s,L,T,R,B,xs,ys,'Appeal (mean of 17 ratings, 1–5)','people',[1,2,3,4,5],[0,Math.round(mx/2),mx]);
   h.forEach((v,i)=>{const x0=xs(1+i*.5),x1=xs(1.5+i*.5);e(s,'rect',{x:x0+2,y:ys(v),width:x1-x0-4,height:B-ys(v),fill:K})});ln(s,xs(M.ap.m),T,xs(M.ap.m),B,PK,2,'6 4');tx(s,xs(M.ap.m)+6,T+12,'mean '+fx(M.ap.m),{fill:PK});},dim:[980,380]},
@@ -357,7 +357,7 @@ const n3=(x)=>{x=+x;return (Math.abs(x)<1&&x!==0?x.toFixed(3).replace(/^(-?)0\./
  sgc=(p)=>`<td class="${p<.05?'sg':''}">${sg(p)}</td>`;
 function tb(cap,head,rows,foot){return `<table class="sp"><caption>${cap}</caption><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>String(c).startsWith('<td')?c:`<td>${c}</td>`).join('')}</tr>`).join('')}${foot?`<tr><td class="ft" colspan="${head.length}">${foot}</td></tr>`:''}</table>`}
 const PATH={
-'01':['Analyze','Descriptive Statistics','Crosstabs','Rows: Gender · Columns: Field','Statistics: Chi-square, Phi and Cramér’s V'],
+'01':['Analyze','Descriptive Statistics','Crosstabs','Rows: Exhibitions per year · Columns: Visited','Statistics: Chi-square, Phi and Cramér’s V','Cells: Observed, Row %'],
 '02':['Analyze','Descriptive Statistics','Descriptives','Variable: Appeal','Options: Mean, Std. deviation, Min, Max, Skewness'],
 '03':['Analyze','Compare Means','Independent-Samples T Test','Test: Appeal · Grouping: Visited (0, 1)'],
 '04':['Analyze','Compare Means','One-Way ANOVA','Dependent: Exploratory · Factor: Education','Options: Descriptive, Homogeneity'],
@@ -371,7 +371,7 @@ const PATH={
 '12':['Analyze','IBM SPSS Amos','Visited box + 3 ovals + 4 arrows','Output: Standardized regression weights, Model Fit'],
 '13':['Analyze','Classify','K-Means Cluster','Variables: Drawing, Immersive (z) · Clusters: 4','then Analyze','Compare Means','One-Way ANOVA','Factor: cluster']};
 const OUT={
-'01':()=>{const f=M.c01.f,tot=f.map(r=>r.n[0]+r.n[1]),cm=[0,1].map(g=>f.reduce((a,r)=>a+r.n[g],0));return tb('Gender * Field Crosstabulation (Count)',['',...f.map(r=>r.name.split(' ')[0]+(r.name.includes('&')?' &…':'')),'Total'],[['Male',...f.map(r=>r.n[0]),cm[0]],['Female',...f.map(r=>r.n[1]),cm[1]],['Total',...tot,205]])+tb('Chi-Square Tests',['','Value','df','Asymp. Sig. (2-sided)'],[['Pearson Chi-Square',n3(M.c01.chi),M.c01.df,sgc(M.c01.p)],['Cramér’s V',n3(M.c01.V),'',sgc(M.c01.p)],['N of Valid Cases',205,'','']])},
+'01':()=>{const C=M.c01,f=C.f,tot=f.map(r=>r.n[0]+r.n[1]),cm=[0,1].map(g=>f.reduce((a,r)=>a+r.n[g],0)),pc=(a,b)=>(a/b*100).toFixed(1)+'%';return tb('Exhibitions visited this year * Visited teamLab before Crosstabulation',['Exhibitions this year','',C.rl[0],C.rl[1],'Total'],[].concat(...f.map((r,i)=>[[r.name,'Count',r.n[0],r.n[1],tot[i]],['','% within row',pc(r.n[0],tot[i]),pc(r.n[1],tot[i]),'100.0%']]),[['Total','Count',cm[0],cm[1],205],['','% within row',pc(cm[0],205),pc(cm[1],205),'100.0%']]))+tb('Chi-Square Tests',['','Value','df','Asymp. Sig. (2-sided)'],[['Pearson Chi-Square',n3(C.chi),C.df,sgc(C.p)],['Likelihood Ratio',n3(C.lr),C.df,sgc(C.lrp)],['Linear-by-Linear Association',n3(C.lbl),1,sgc(C.lblp)],['N of Valid Cases',205,'','']],`${C.low} cells (${(C.low/C.cells*100).toFixed(1)}%) have expected count less than 5. The minimum expected count is ${C.minexp.toFixed(2)}.`)+tb('Symmetric Measures',['','Value','Approx. Sig.'],[['Phi',n3(C.phi),sgc(C.p)],['Cramér’s V',n3(C.V),sgc(C.p)],['N of Valid Cases',205,'']])},
 '02':()=>tb('Descriptive Statistics',['','N','Minimum','Maximum','Mean','Std. Deviation','Skewness'],[['Appeal',205,n2(M.ap.min),n2(M.ap.max),n3(M.ap.m),n3(M.ap.sd),n3(M.ap.skew)],['Valid N (listwise)',205,'','','','','']]),
 '03':()=>{const T=M.t,n0=T.n[0],n1=T.n[1],sp=Math.sqrt(((n0-1)*T.sd[0]**2+(n1-1)*T.sd[1]**2)/(n0+n1-2)),se=sp*Math.sqrt(1/n0+1/n1),md=T.m[0]-T.m[1],sw=Math.sqrt(T.sd[0]**2/n0+T.sd[1]**2/n1);return tb('Group Statistics',['Visited','N','Mean','Std. Deviation','Std. Error Mean'],[['0 · Not yet',n0,n3(T.m[0]),n3(T.sd[0]),n3(T.sd[0]/Math.sqrt(n0))],['1 · Visited',n1,n3(T.m[1]),n3(T.sd[1]),n3(T.sd[1]/Math.sqrt(n1))]])+tb('Independent Samples Test',['','Levene F','Sig.','t','df','Sig. (2-tailed)','Mean Diff.','Std. Error Diff.','95% CI (lower, upper)'],[['Equal variances assumed',n3(T.levF),sgc(T.levp),n3(T.t),T.df,sgc(T.p),n3(md),n3(se),`${n3(md-T.tc*se)}, ${n3(md+T.tc*se)}`],['Equal variances not assumed','','',n3(T.tw),n2(T.dfw,3),sgc(T.pw),n3(md),n3(sw),`${n3(md-T.tcw*sw)}, ${n3(md+T.tcw*sw)}`]])},
 '04':()=>{const g=M.a.g,N=g.reduce((s,x)=>s+x[3],0),GM=g.reduce((s,x)=>s+x[3]*x[1],0)/N,ssw=g.reduce((s,x)=>s+(x[3]-1)*x[2]**2,0),msw=ssw/M.a.df2,msb=M.a.F*msw,ssb=msb*M.a.df1;return tb('Descriptives · Exploratory',['Education','N','Mean','Std. Deviation'],[...g.map((x,i)=>[M.a.lb[i],x[3],n3(x[1]),n3(x[2])]),['Total',N,n3(GM),'']])+tb('ANOVA · Exploratory',['','Sum of Squares','df','Mean Square','F','Sig.'],[['Between Groups',n3(ssb),M.a.df1,n3(msb),n3(M.a.F),sgc(M.a.p)],['Within Groups',n3(ssw),M.a.df2,n3(msw),'',''],['Total',n3(ssb+ssw),M.a.df1+M.a.df2,'','','']])},

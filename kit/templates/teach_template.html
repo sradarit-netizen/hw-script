@@ -508,10 +508,11 @@ const vcol=y=>CI[y];
 const pv=(c,tt)=>c.p;
 /* ---------- 01 crosstab ---------- */
 function ctk(a,b){const i=D.XA.indexOf(a),j=D.XA.indexOf(b);return i<j?[a+'|'+b,false]:[b+'|'+a,true]}
-function ch01(h){why(h,'01');const a=S.o.a01||'Q1_Visited',b=S.o.b01||'Gender';S.o.a01=a;S.o.b01=b;
+function ch01(h){why(h,'01');const a=S.o.a01||'ExhibitsYear',b=S.o.b01||'Q1_Visited';S.o.a01=a;S.o.b01=b;
  if(a==b){S.o.b01=D.XA.find(c=>c!=a);return render()}
  head(h,'Are two categories linked?','Crosstab + chi-square. Both sides are categories, so we count people instead of averaging. Black = p < .05. Click a cell to open that pair.');
  const top=Object.entries(D.CT).filter(([k,v])=>v.p<.05&&v.low<=40).sort((p,q)=>p[1].p-q[1].p).slice(0,5);
+ sugg(h,'OUR FIVE CROSSTABS · same rows and columns as the SPSS output',[['ExhibitsYear','Q1_Visited'],['Q1_Visited','Gender'],['Q1_Visited','Education'],['GroupSize','TimeAtExhibit'],['Education','GroupSize']].map(([A,B])=>{const v=D.CT[ctk(A,B)[0]];return{t:`${XN[A]} × ${XN[B]} · p ${fq(v.p)}`,on:()=>{S.o.a01=A;S.o.b01=B;S.pin=0;render()}}}));
  sugg(h,'SUGGESTED · lowest p, few small cells',top.map(([k,v])=>{const [A,B]=k.split('|');return{t:`${XN[A]} × ${XN[B]} · p ${fq(v.p)}`,on:()=>{S.o.a01=A;S.o.b01=B;S.pin=0;render()}}}));
  lvl(h,'L1','Every category × every category: chi-square p');
  matN(h,D.XA,D.XA,r=>XN[r],c=>XN[c],(r,c)=>{if(r==c)return null;const v=D.CT[ctk(r,c)[0]];return{t:fq(v.p),k:sig(v.p)}},a,b,(r,c)=>{S.o.a01=r;S.o.b01=c;S.pin=0;render()},'<b></b>p &lt; .05 (linked) <i></i>p ≥ .05 · the map is symmetrical · many Rank pairs have tiny cells, so read level 2 before trusting a black cell');
