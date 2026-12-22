@@ -697,9 +697,9 @@ function ch10(h){why(h,'E10');const F=D.EFA;
  tbl(h,['CHECK','VALUE','RULE OF THUMB','OK?'],[['KMO',F.kmo.toFixed(3),'≥ .60',F.kmo>=.6?'✦ yes':'✹ no'],[`Bartlett χ²(${F.bartdf})`,F.bart.toFixed(1)+' · p < .001','p < .05',F.bartp<.05?'✦ yes':'✹ no'],['Factors with eigenvalue > 1',F.ev.filter(e=>e>1).length,'Kaiser rule','✦ 5'],['Variance, 5 initial eigenvalues',F.cum.toFixed(1)+'%','≥ 60% is comfortable',F.cum>=60?'✦ yes':'✹ no'],['Variance after extraction (PAF)',F.cumx.toFixed(1)+'%','lower than above: shared variance only','✦ expected'],['Smallest primary loading',Math.min(...ord.map(([e,gi])=>F.L[F.items.indexOf(e)][gi])).toFixed(2),'≥ .40',Math.min(...ord.map(([e,gi])=>F.L[F.items.indexOf(e)][gi]))>=.4?'✦ yes':'✹ no']]);
  const f3=v=>(v<0?'−':'')+Math.abs(v).toFixed(3).replace(/^0/,'');
  const h3=t=>{const q=document.createElement('h3');q.style.cssText="font:400 24px 'Instrument Serif',serif;margin:22px 0 8px";q.textContent=t;h.appendChild(q)};
- h3('Rotated Factor Matrix: the one to present');
+ h3('Rotated Factor Matrix: where the five groups come from');
  tbl(h,['EXHIBIT',...F.names.map((g,c)=>`${F.fno[c]} · ${g}`)],ord.map(([e])=>[`${e} ${trunc(EXN[e],22)}`,...F.L[F.items.indexOf(e)].map(f3)]));
- h3('Factor Matrix: before rotation, only a step on the way');
+ h3('Factor Matrix: before rotation (the table on the present page)');
  tbl(h,['EXHIBIT','1','2','3','4','5'],F.items.map((e,i)=>[i,e]).sort((p,q)=>F.U[q[0]][0]-F.U[p[0]][0]).map(([i,e])=>[`${e} ${trunc(EXN[e],22)}`,...F.U[i].map(f3)]));
  const pins=[{t:'Is it worth doing? KMO and Bartlett',what:'KMO asks if the items share enough variance. Bartlett asks if the correlations are not all zero.',num:`KMO = ${F.kmo.toFixed(2)} · Bartlett p < .001 · n = ${F.n}`,means:'Both pass: the 17 ratings hang together enough to be grouped.',next:'How many groups? → scree.'},
   {t:'Scree and eigenvalue > 1',what:'Eigenvalue = how much of the 17 items one factor carries. Keep factors above 1, before the plot flattens.',num:F.ev.slice(0,6).map(e=>e.toFixed(2)).join(', '),means:'Five dots above the line, then it flattens: five groups.',next:'Which item goes where? → loadings.'},

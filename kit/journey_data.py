@@ -1,6 +1,7 @@
 """Builds J (sentences on the slides) and M (chart data) for journey.html. Which variables are highlighted comes from config.HIGHLIGHT."""
 from scipy.stats import t as _t
 H=HIGHLIGHT
+EXNAME={'E01':'Crystal Universe','E02':'Flowers and People','E03':'Flutter of Butterflies','E04':'Ever Blossoming Life II','E05':'Cold Life','E06':'Black Waves','E07':'Nirvana','E08':'Light in Dark','E09':'Graffiti Nature','E10':'Sketch Aquarium','E11':'Sketch Town','E12':'Sketch Town Papercraft','E13':'Light Ball Orchestra','E14':'Hopscotch for Geniuses','E15':'Story of the Time…','E16':'A Table where Little People Live','E17':'Connecting! Block Town'}
 LBd=d['LB']
 f2=lambda x:f"{x:.2f}"
 def f3(x): return ('<.001' if x<.001 else f"{x:.3f}".lstrip('0'))
@@ -60,7 +61,7 @@ M=dict(
  mr=dict(rows=mr['rows'],r2=mr['r2'],adj=mr['adj'],n=mr['n'],const=mr['const'],F=mr['F'],df1=mr['df1'],df2=mr['df2'],pF=mr['pF']),
  dm=dict(const=dm['const'],rows=dm['rows'],vis=dm['vis'],r2=dm['r2'],F=dm['F'],df1=dm['df1'],df2=dm['df2'],pF=dm['pF'],refn=dm['refn']),
  cv={k:dict(r2=v['r2'],co=v['co'],F=v['F'],p=v['p'],n=v['n']) for k,v in cv.items()},pts9=[[x,y] for x,y in zip(col('Q18_sec'),ap)],
- efa=dict(ev=d['EFA']['ev'],kmo=d['EFA']['kmo'],bart=d['EFA']['bart'],df=d['EFA']['bartdf'],bp=d['EFA']['bartp'],cum=d['EFA']['cum'],cumx=d['EFA']['cumx'],L=d['EFA']['L'],fno=d['EFA']['fno'],names=d['EFA']['names'],items=d['EFA']['items']),
+ efa=dict(ev=d['EFA']['ev'],kmo=d['EFA']['kmo'],bart=d['EFA']['bart'],df=d['EFA']['bartdf'],bp=d['EFA']['bartp'],cum=d['EFA']['cum'],cumx=d['EFA']['cumx'],U=d['EFA']['U'],iters=d['EFA']['iters'],nm=[EXNAME[e] for e in d['EFA']['items']],items=d['EFA']['items']),
  cf=dict(tli=cf['tli'],chi=cf['chi2'],df=cf['df'],cfi=cf['cfi'],rmsea=cf['rmsea'],srmr=cf['srmr']),cf1=dict(chi=cfo['chi2'],df=cfo['df'],tli=cfo['tli'],cfi=cfo['cfi'],rmsea=cfo['rmsea'],srmr=cfo['srmr']),
  se=dict(cfi=d['SEM']['fit']['cfi'],rmsea=d['SEM']['fit']['rmsea'],p=[[p[2],p[3]] for p in d['SEM']['paths']]),
  knames=km['names'],km=[dict(n=c['n'],mean=c['mean'],vis=c['vis'],z=c['z']) for c in km['cl']],tastes=d['KM']['tastes'],km2=dict(p=km['ps']['Q1_Visited']['p']),kan=km['an'],kpair=d['KM']['pair'])
