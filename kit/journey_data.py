@@ -75,3 +75,6 @@ import re
 for k in list(J):
     if k.startswith('s') and isinstance(J[k],str):
         J[k]=re.sub(r'((?:r|R²|β|CFI|RMSEA|KMO|V) = )0\.',r'\1.',J[k])
+
+import speaker_notes as _sn
+J['notes']=_sn.notes(globals());J['who']=_sn.WHO

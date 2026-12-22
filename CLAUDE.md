@@ -58,6 +58,9 @@ the questionnaire .sav the user uploaded (no password needed)
 - The present page (`journey_template.html`) names its highlighted variables in several places (arrays `T`, `PRIM`, `BA`, `MT`, `PATH`, `OUT`). `config.HIGHLIGHT` changes the numbers and slide sentences, but if you change a highlighted variable, also search the template for the old name and update the labels. The comprehensive page has no such limit: it lets you pick any pair.
 - Numbering follows the class guide (01 = crosstab, 02 = describe, 03 = t-test). Soraya's hand sketch numbers some tools differently (1 = median, 2 = t-test, 3 = ANOVA). Keep the guide's numbers.
 
+## Speaker notes (team only)
+The present page has hidden speaker notes: press **N** on a keyboard, or hold the page (or a chapter tile) for 2 seconds on a phone. Same again closes them. No hint appears on the page, keep it that way. Edit the text and the speaker names in `kit/speaker_notes.py`; numbers there come from the data.
+
 ## When you change something
 1. Edit `kit/config.py` (or a script / template).
 2. `bash kit/run_all.sh path/to/file.sav` (must print `CHECK: identical to the class file`), then `python3 kit/check.py` (headless open, must print `errors: none` twice).
