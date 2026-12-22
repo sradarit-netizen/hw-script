@@ -787,4 +787,25 @@ function render(){nav();{const m=document.getElementById('mp');if(m)m.href='jour
 {const hh=(location.hash||'').replace('#','');if(CH.some(c=>c.id===hh))S.ch=hh;addEventListener('hashchange',()=>{const x=location.hash.replace('#','');if(CH.some(c=>c.id===x)){S.ch=x;S.pin=0;render();scrollTo(0,0)}})}
 render();
 }
-</script></body></html>
+</script><style>.np{position:fixed;left:0;right:0;bottom:0;z-index:99;background:#fff;border-top:3px solid #141414;max-height:46vh;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 24px calc(18px + env(safe-area-inset-bottom));display:none;font:400 19px/1.45 'Geist',sans-serif}
+.np.on{display:block}.np .nh{display:flex;justify-content:space-between;align-items:center;font:500 12px 'Geist Mono',monospace;text-transform:uppercase;margin-bottom:6px}.np .nh button{font:500 18px 'Geist Mono',monospace;border:2px solid #141414;background:#fff;width:44px;height:40px;color:#141414;cursor:pointer}
+.np p{margin:0 0 9px;max-width:900px}.np i{font:400 .8em 'Geist Mono',monospace;border:1px solid #141414;padding:0 5px}.np .tip{border-left:4px solid #141414;padding-left:10px;font-size:.86em}
+body.np-on{padding-bottom:48vh}@media(max-width:820px){.np{font-size:17px;padding-left:16px;padding-right:16px}}
+@media(pointer:coarse){nav span.n{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}</style>
+<script>
+/* speaker notes for the team, same text as the present page: N on a keyboard, hold 2 seconds on a phone. No hint on the page. Text: kit/speaker_notes.py */
+(()=>{const SPN=__SPN__;const np=document.createElement('div');np.className='np';document.body.appendChild(np);let on=false,cur='';
+ const page=()=>{const e=document.querySelector('nav div.on span.n');const id=e?e.textContent.trim():'00';return SPN.notes[id]?id:(id=='99'?'00':id)};
+ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ const draw=id=>{cur=id;const n=SPN.notes[id]||[];np.innerHTML=`<div class="nh"><span>${id=='00'?'Opening':id} · ${SPN.who[id]||''}</span><button aria-label="Close notes">×</button></div>`+(n.length?n.map(p=>p.startsWith('TIP: ')?`<p class="tip">${esc(p.slice(5))}</p>`:`<p>${esc(p).replace(/\[([^\]]+)\]/g,'<i>$1</i>')}</p>`).join(''):'<p>No notes for this page.</p>');np.querySelector('button').onclick=()=>set(false);np.scrollTop=0};
+ const set=(v,id)=>{on=v;if(v)draw(id||page());np.classList.toggle('on',v);document.body.classList.toggle('np-on',v)};
+ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName||''))return;if(e.code=='KeyN'||e.key=='n'||e.key=='N'){e.preventDefault();set(!on)}else if(e.key=='Escape'&&on)set(false)});
+ document.addEventListener('click',()=>{if(on)setTimeout(()=>{const p=page();if(p!=cur)draw(p)},50)},true);
+ let tm=0,x=0,y=0,held=0;const stop=()=>{clearTimeout(tm);tm=0};
+ document.addEventListener('touchstart',e=>{stop();if(e.touches.length!=1||np.contains(e.target))return;x=e.touches[0].clientX;y=e.touches[0].clientY;const tc=e.target.closest&&e.target.closest('nav div');const id=tc?tc.querySelector('span.n').textContent.trim():page();
+  tm=setTimeout(()=>{tm=0;held=Date.now();on&&id==cur?set(false):set(true,id)},2000)},{passive:true});
+ document.addEventListener('touchmove',e=>{const t=e.touches[0];if(Math.hypot(t.clientX-x,t.clientY-y)>12)stop()},{passive:true});
+ ['touchend','touchcancel'].forEach(k=>document.addEventListener(k,e=>{stop();if(held&&k=='touchend'&&e.cancelable&&Date.now()-held<8000){e.preventDefault();e.stopPropagation()}held=0},{passive:false,capture:true}));
+ document.addEventListener('contextmenu',e=>{if((tm||held)&&!np.contains(e.target))e.preventDefault()})})();
+</script>
+</body></html>

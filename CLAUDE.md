@@ -59,7 +59,7 @@ the questionnaire .sav the user uploaded (no password needed)
 - Numbering follows the class guide (01 = crosstab, 02 = describe, 03 = t-test). Soraya's hand sketch numbers some tools differently (1 = median, 2 = t-test, 3 = ANOVA). Keep the guide's numbers.
 
 ## Speaker notes (team only)
-The present page has hidden speaker notes: press **N** on a keyboard, or hold the page (or a chapter tile) for 2 seconds on a phone. Same again closes them. No hint appears on the page, keep it that way. Edit the text and the speaker names in `kit/speaker_notes.py`; numbers there come from the data.
+Both pages have hidden speaker notes: press **N** on a keyboard, or hold the page (or a chapter tile) for 2 seconds on a phone. The comprehensive page shows the same text for the chapter that is open. Same again closes them. No hint appears on the page, keep it that way. Edit the text and the speaker names in `kit/speaker_notes.py`; numbers there come from the data.
 
 ## When you change something
 1. Edit `kit/config.py` (or a script / template).
